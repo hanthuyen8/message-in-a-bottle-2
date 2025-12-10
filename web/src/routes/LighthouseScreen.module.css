@@ -1,0 +1,230 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  height: 100vh; /* Fallback for older browsers */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  overflow: hidden;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--container-sm);
+}
+
+.card {
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 250, 245, 0.95), 
+    rgba(255, 248, 240, 0.95)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  padding: var(--space-2xl);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="night"] .card {
+  background: linear-gradient(
+    180deg, 
+    rgba(16, 27, 49, 0.95), 
+    rgba(11, 20, 36, 0.92)
+  );
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.introContent {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.introText {
+  font-size: 1.125rem;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0;
+}
+
+.composeBody {
+  flex: 1;
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 250px;
+  padding: var(--space-lg);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: "MerriweatherSansVar", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.7;
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: manipulation;
+  flex: 1;
+}
+
+.textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.textarea:focus {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--primary) 30%, transparent 70%);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: auto;
+  width: 100%;
+}
+
+
+.sendingContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid color-mix(in oklab, var(--primary) 20%, transparent 80%);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.sendingText {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin: 0;
+}
+
+.resultContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-xl);
+}
+
+.successText {
+  font-size: 1.125rem;
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0;
+}
+
+.errorText {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-lg);
+    align-items: center;
+    padding-top: calc(env(safe-area-inset-top) + var(--space-lg));
+  }
+  
+  .content {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .card {
+    padding: var(--space-xl);
+    max-height: calc(100dvh - calc(env(safe-area-inset-top) + var(--space-lg)) - var(--space-lg) - env(safe-area-inset-bottom, 0));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+  }
+  
+  .introContent {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .introText {
+    font-size: 1rem;
+  }
+  
+  .textarea {
+    min-height: 200px;
+    max-height: none;
+    font-size: 1rem;
+    resize: none;
+  }
+  
+  .actions {
+    flex-direction: column-reverse;
+    gap: var(--space-sm);
+  }
+  
+  .actions button {
+    width: 100%;
+  }
+}

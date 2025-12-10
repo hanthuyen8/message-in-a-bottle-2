@@ -1,0 +1,11 @@
+{
+  "whatsNew": {
+    "title": "Có Gì Mới",
+    "version": "Phiên bản 2.0",
+    "features": {
+      "chat": "Thêm tính năng Chat",
+      "crabRace": "Thêm Trò chơi: Đua cua"
+    },
+    "closeButton": "Đóng"
+  }
+}

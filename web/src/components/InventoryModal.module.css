@@ -1,0 +1,204 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 300px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 120px));
+  gap: 1rem;
+  max-width: min(480px, calc(100vw - 80px));
+  margin: 0 auto;
+}
+
+.inventoryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  transition: all 0.2s ease;
+  position: relative;
+  min-height: 90px;
+}
+
+.inventoryItem:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.iconContainer {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.itemIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quantityBadge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 4px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.itemName {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  width: 100%;
+  max-height: 2.4em;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Empty state styles */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  opacity: 0.6;
+}
+
+.emptyTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.emptySubtext {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* Theme-specific adjustments */
+.container[data-theme="morning"] .inventoryItem {
+  background: rgba(216, 226, 242, 0.6);
+  border-color: rgba(30, 90, 168, 0.2);
+}
+
+.container[data-theme="morning"] .inventoryItem:hover {
+  background: rgba(216, 226, 242, 0.8);
+}
+
+.container[data-theme="morning"] .quantityBadge {
+  background: var(--primary);
+  color: var(--surface);
+  border: 2px solid var(--surface);
+}
+
+.container[data-theme="night"] .inventoryItem {
+  background: rgba(16, 27, 49, 0.8);
+  border-color: rgba(143, 183, 255, 0.2);
+}
+
+.container[data-theme="night"] .inventoryItem:hover {
+  background: rgba(16, 27, 49, 0.9);
+}
+
+.container[data-theme="night"] .quantityBadge {
+  background: rgba(40, 55, 84, 0.95);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+}
+
+/* Mobile optimizations */
+@media (max-width: 480px) {
+  .grid {
+    gap: 0.75rem;
+    max-width: calc(100vw - 60px);
+  }
+  
+  .inventoryItem {
+    padding: 0.5rem;
+    min-height: 70px;
+  }
+  
+  .iconContainer {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .itemName {
+    font-size: 0.7rem;
+  }
+  
+  .quantityBadge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 0.5rem;
+  }
+  
+  .inventoryItem {
+    padding: 0.4rem;
+    min-height: 60px;
+  }
+  
+  .iconContainer {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .itemName {
+    font-size: 0.65rem;
+  }
+  
+  .quantityBadge {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.65rem;
+    bottom: -2px;
+    right: -2px;
+  }
+}

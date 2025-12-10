@@ -1,0 +1,615 @@
+import {useState, useRef, useEffect} from 'react';
+import {useTranslation} from 'react-i18next';
+import {Button} from '../components/Button';
+import {motion} from 'framer-motion';
+import {useProgressiveImage} from '../hooks/useProgressiveImage';
+import type {WalkResult, InputReply} from '../services/IServerService';
+import styles from './LetterScreen.module.css';
+import progressiveStyles from '../styles/progressive-image.module.css';
+import letterBg from '../assets/letter-background.webp';
+import letterPlaceholder from '../assets/letter-background-placeholder.webp';
+import sendIcon from '../assets/send.svg';
+import fullscreenIcon from '../assets/fullscreen.svg';
+import services from '../services';
+
+// Layout Configuration for Mobile Ergonomics
+// ==========================================
+// MOBILE_BUTTON_TARGET_POSITION: Controls how far down the screen buttons appear
+// - 0.5 = 50% (middle of screen)
+// - 0.6 = 60% (comfortable thumb reach on most phones) 
+// - 0.7 = 70% (lower position for larger phones)
+const MOBILE_BUTTON_TARGET_POSITION = 0.55;
+
+// MEDIUM_CONTENT_THRESHOLD: When to consider letter content "medium" length
+// - Higher value = more aggressive spacer addition for shorter content
+// - Lower value = less aggressive spacer addition
+const MEDIUM_CONTENT_THRESHOLD = 0.6;
+
+// SPACER_RATIO_FOR_MEDIUM: How much extra space to use for medium-length letters
+// - 0.5 = use 50% of available extra space
+// - 0.7 = use 70% of available extra space (more spacing)
+const SPACER_RATIO_FOR_MEDIUM = 0.5;
+
+// Fixed element heights (in pixels) - adjust these if UI components change size
+const LAYOUT_HEIGHTS = {
+    HEADER: 120,        // Header area + margins
+    NAVIGATION: 60,     // Navigation buttons area
+    ACTIONS: 60,        // Action buttons area  
+    SPACING: 32         // Space between elements
+};
+
+interface NavigationArrowProps {
+    direction: 'left' | 'right';
+    onClick: () => void;
+    disabled: boolean;
+}
+
+function NavigationArrow({direction, onClick, disabled}: NavigationArrowProps) {
+    const isLeft = direction === 'left';
+    
+    return (
+        <button
+            onClick={onClick}
+            disabled={disabled}
+            className={styles.navArrow}
+            onMouseUp={(e) => e.currentTarget.blur()}
+        >
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <path 
+                    d={isLeft ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} 
+                    stroke="currentColor" 
+                    strokeWidth="3" 
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </svg>
+        </button>
+    );
+}
+
+interface LetterHeaderProps {
+    t: (key: string) => string;
+}
+
+function LetterHeader({t}: LetterHeaderProps) {
+    return (
+        <motion.div
+            className={styles.header}
+            initial={{y: -20, opacity: 0}}
+            animate={{y: 0, opacity: 1}}
+            transition={{delay: 0.2, duration: 0.6}}
+        >
+            <h1 className={styles.title}>{t('letter.title')}</h1>
+            <p className={styles.subtitle}>
+                {t('letter.subtitle')}
+            </p>
+        </motion.div>
+    );
+}
+
+interface LetterDisplayProps {
+    content: string;
+}
+
+function LetterDisplay({content}: LetterDisplayProps) {
+    return (
+        <motion.div
+            className={styles.letterContainer}
+            initial={{y: 20, opacity: 0, scale: 0.95}}
+            animate={{y: 0, opacity: 1, scale: 1}}
+            transition={{delay: 0.4, duration: 0.6}}
+        >
+            <div className={styles.letter}>
+                <div className={styles.letterContent}>
+                    {content}
+                </div>
+            </div>
+        </motion.div>
+    );
+}
+
+interface ReplyNavigationProps {
+    hasReplies: boolean;
+    currentReplyIndex: number;
+    repliesLength: number;
+    canNavigatePrevious: boolean;
+    canNavigateNext: boolean;
+    onPreviousReply: () => void;
+    onNextReply: () => void;
+    t: (key: string, options?: Record<string, unknown>) => string;
+}
+
+function ReplyNavigation({
+    hasReplies,
+    currentReplyIndex,
+    repliesLength,
+    canNavigatePrevious,
+    canNavigateNext,
+    onPreviousReply,
+    onNextReply,
+    t
+}: ReplyNavigationProps) {
+    if (!hasReplies) return null;
+
+    return (
+        <motion.div
+            className={styles.navigation}
+            initial={{y: 20, opacity: 0}}
+            animate={{y: 0, opacity: 1}}
+            transition={{delay: 0.5, duration: 0.6}}
+        >
+            <NavigationArrow
+                direction="left"
+                onClick={onPreviousReply}
+                disabled={!canNavigatePrevious}
+            />
+            <p className={styles.hasReplies}>
+                {currentReplyIndex === -1
+                    ? t('letter.hasReplies')
+                    : t('letter.replyCount', {
+                        current: currentReplyIndex + 1,
+                        total: repliesLength
+                    })
+                }
+            </p>
+            <NavigationArrow
+                direction="right"
+                onClick={onNextReply}
+                disabled={!canNavigateNext}
+            />
+        </motion.div>
+    );
+}
+
+interface ReplyComposerProps {
+    replyContent: string;
+    isLoading: boolean;
+    shouldShowFullScreenButton: boolean;
+    textareaRef: React.RefObject<HTMLTextAreaElement | null>;
+    onReplyChange: (value: string) => void;
+    onSendReply: () => void;
+    onOpenFullScreen: () => void;
+    t: (key: string) => string;
+    replyBarRef: React.RefObject<HTMLDivElement | null>;
+}
+
+function ReplyComposer({
+    replyContent,
+    isLoading,
+    shouldShowFullScreenButton,
+    textareaRef,
+    onReplyChange,
+    onSendReply,
+    onOpenFullScreen,
+    t,
+    replyBarRef
+}: ReplyComposerProps) {
+    return (
+        <motion.div
+            ref={replyBarRef}
+            className={styles.replyBar}
+            initial={{y: 100, opacity: 0}}
+            animate={{y: 0, opacity: 1}}
+            transition={{delay: 0.8, duration: 0.6}}
+        >
+            <div className={styles.replyContainer}>
+                {shouldShowFullScreenButton && (
+                    <button
+                        className={styles.fullScreenButton}
+                        onClick={onOpenFullScreen}
+                        title="Full screen editor"
+                    >
+                        <img src={fullscreenIcon} width="20" height="20" alt="Full screen" />
+                    </button>
+                )}
+                <textarea
+                    ref={textareaRef}
+                    className={styles.replyTextarea}
+                    value={replyContent}
+                    onChange={(e) => onReplyChange(e.target.value)}
+                    placeholder={t('letter.composeReply')}
+                    rows={1}
+                />
+                <button
+                    className={styles.sendButton}
+                    onClick={onSendReply}
+                    disabled={!replyContent.trim() || isLoading}
+                    title="Send reply"
+                >
+                    {isLoading ? (
+                        <div className={styles.spinner} />
+                    ) : (
+                        <img src={sendIcon} width="24" height="24" alt="Send" />
+                    )}
+                </button>
+            </div>
+        </motion.div>
+    );
+}
+
+interface FullScreenEditorProps {
+    isOpen: boolean;
+    replyContent: string;
+    fullScreenTextareaRef: React.RefObject<HTMLTextAreaElement | null>;
+    onClose: () => void;
+    onContentChange: (value: string) => void;
+    t: (key: string) => string;
+}
+
+function FullScreenEditor({
+    isOpen,
+    replyContent,
+    fullScreenTextareaRef,
+    onClose,
+    onContentChange,
+    t
+}: FullScreenEditorProps) {
+    if (!isOpen) return null;
+
+    return (
+        <motion.div
+            className={styles.fullScreenOverlay}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+        >
+            <motion.div
+                className={styles.fullScreenEditor}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+            >
+                <div className={styles.fullScreenHeader}>
+                    <button
+                        className={styles.closeButton}
+                        onClick={onClose}
+                    >
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <textarea
+                    ref={fullScreenTextareaRef}
+                    className={styles.fullScreenTextarea}
+                    value={replyContent}
+                    onChange={(e) => onContentChange(e.target.value)}
+                    placeholder={t('letter.composeReply')}
+                    autoFocus
+                />
+            </motion.div>
+        </motion.div>
+    );
+}
+
+interface LetterScreenProps {
+    walkResult: WalkResult;
+    onContinueWalking: () => void;
+}
+
+export function LetterScreen({walkResult, onContinueWalking}: LetterScreenProps) {
+    const {t} = useTranslation();
+    const [currentReplyIndex, setCurrentReplyIndex] = useState(-1);
+    const [replyContent, setReplyContent] = useState('');
+    const [isFullScreenOpen, setIsFullScreenOpen] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [replyBarHeight, setReplyBarHeight] = useState(0);
+    const [navigationSpacerHeight, setNavigationSpacerHeight] = useState(0);
+    const [actionsSpacerHeight, setActionsSpacerHeight] = useState(0);
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const fullScreenTextareaRef = useRef<HTMLTextAreaElement>(null);
+    const replyBarRef = useRef<HTMLDivElement>(null);
+    const letterContainerRef = useRef<HTMLDivElement>(null);
+
+    const {src: backgroundImage, blur} = useProgressiveImage({
+        src: letterBg,
+        placeholder: letterPlaceholder
+    });
+
+    const allMessages = [
+        {content: walkResult.content, createdAt: walkResult.createdAt, isMainMessage: true},
+        ...walkResult.replies.map(reply => ({
+            content: reply.content,
+            createdAt: reply.createdAt,
+            isMainMessage: false
+        }))
+    ];
+
+    const currentMessage = allMessages[currentReplyIndex + 1];
+    const hasReplies = walkResult.replies.length > 0;
+    const canNavigatePrevious = currentReplyIndex > -1;
+    const canNavigateNext = currentReplyIndex < walkResult.replies.length - 1;
+
+    const handlePreviousReply = () => {
+        if (canNavigatePrevious) {
+            setCurrentReplyIndex(currentReplyIndex - 1);
+        }
+    };
+
+    const handleNextReply = () => {
+        if (canNavigateNext) {
+            setCurrentReplyIndex(currentReplyIndex + 1);
+        }
+    };
+
+    const handleSendReply = () => {
+        const trimmedContent = replyContent.trim();
+        if (!trimmedContent || !walkResult.canReply || !walkResult.replyProofKey) return;
+        
+        setIsLoading(true);
+        const replyData: InputReply = {
+            messageId: walkResult.id,
+            content: trimmedContent,
+            replyCount: walkResult.replyCount,
+            proofKey: walkResult.replyProofKey
+        };
+        
+        services.serverService.sendReply(replyData).then(r => {
+            if (!r.success) {
+                services.logger.error(r.error);
+            }
+            setIsLoading(false);
+            setReplyContent('');
+            onContinueWalking();
+        }).catch(() => {
+            setIsLoading(false);
+        });
+    };
+    
+    const adjustTextareaHeight = (textarea: HTMLTextAreaElement) => {
+        textarea.style.height = 'auto';
+        const lineHeight = 20; // Base line height
+        const maxLines = 10;
+        const padding = 12; // Top + bottom padding
+        const maxHeight = lineHeight * maxLines + padding;
+        
+        if (textarea.scrollHeight <= maxHeight) {
+            textarea.style.height = `${textarea.scrollHeight}px`;
+            textarea.style.overflowY = 'hidden';
+        } else {
+            textarea.style.height = `${maxHeight}px`;
+            textarea.style.overflowY = 'auto';
+        }
+    };
+    
+    const handleReplyChange = (value: string) => {
+        setReplyContent(value);
+        if (textareaRef.current) {
+            adjustTextareaHeight(textareaRef.current);
+        }
+    };
+    
+    // Handle mobile keyboard visibility
+    useEffect(() => {
+        const handleFocus = (e: FocusEvent) => {
+            if (e.target === textareaRef.current && window.innerHeight < 600) {
+                // On mobile, scroll the textarea into view when keyboard appears
+                setTimeout(() => {
+                    textareaRef.current?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 300); // Delay to allow keyboard animation
+            }
+        };
+
+        const handleResize = () => {
+            // Ensure textarea stays visible when keyboard appears/disappears
+            if (document.activeElement === textareaRef.current) {
+                setTimeout(() => {
+                    textareaRef.current?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 100);
+            }
+        };
+
+        if (textareaRef.current) {
+            textareaRef.current.addEventListener('focus', handleFocus);
+        }
+        
+        window.addEventListener('resize', handleResize);
+        
+        return () => {
+            if (textareaRef.current) {
+                textareaRef.current.removeEventListener('focus', handleFocus);
+            }
+            window.removeEventListener('resize', handleResize);
+        };
+    }, []);
+    
+    const handleFullScreenChange = (value: string) => {
+        setReplyContent(value);
+    };
+    
+    const getTextareaLines = (textarea: HTMLTextAreaElement | null) => {
+        if (!textarea) return 0;
+        const lineHeight = 20;
+        return Math.floor(textarea.scrollHeight / lineHeight);
+    };
+    
+    const shouldShowFullScreenButton = () => {
+        return getTextareaLines(textareaRef.current) >= 4;
+    };
+    
+    useEffect(() => {
+        if (textareaRef.current) {
+            adjustTextareaHeight(textareaRef.current);
+        }
+    }, [replyContent]);
+    
+
+    // Update reply bar height when content or visibility changes
+    useEffect(() => {
+        if (replyBarRef.current && walkResult.canReply) {
+            const updateHeight = () => {
+                setReplyBarHeight(replyBarRef.current?.offsetHeight || 0);
+            };
+            
+            updateHeight();
+            
+            // Update height after textarea resize
+            const timeoutId = setTimeout(updateHeight, 100);
+            return () => clearTimeout(timeoutId);
+        } else {
+            setReplyBarHeight(0);
+        }
+    }, [replyContent, walkResult.canReply]);
+
+    // Calculate dynamic spacer heights for middle positioning
+    useEffect(() => {
+        const calculateSpacers = () => {
+            if (!letterContainerRef.current) {
+                setNavigationSpacerHeight(0);
+                setActionsSpacerHeight(0);
+                return;
+            }
+            
+            const letterContainer = letterContainerRef.current;
+            const letterHeight = letterContainer.offsetHeight;
+            const viewportHeight = window.innerHeight;
+            
+            // Account for header, margins, and reply bar
+            const headerHeight = LAYOUT_HEIGHTS.HEADER;
+            const currentReplyBarHeight = walkResult.canReply ? replyBarHeight : 0;
+            const navigationHeight = LAYOUT_HEIGHTS.NAVIGATION;
+            const actionsHeight = LAYOUT_HEIGHTS.ACTIONS;
+            const spacing = LAYOUT_HEIGHTS.SPACING;
+            
+            const totalFixedHeight = headerHeight + currentReplyBarHeight + navigationHeight + actionsHeight + spacing;
+            const availableHeight = viewportHeight - totalFixedHeight;
+            
+            // Always ensure buttons are positioned for mobile ergonomics
+            const targetButtonPosition = viewportHeight * MOBILE_BUTTON_TARGET_POSITION;
+            const currentContentHeight = headerHeight + letterHeight + spacing;
+            
+            if (currentContentHeight < targetButtonPosition) {
+                // Calculate spacer needed to push buttons to target position
+                const requiredSpacer = targetButtonPosition - currentContentHeight;
+                setNavigationSpacerHeight(Math.max(0, requiredSpacer));
+                setActionsSpacerHeight(0);
+            } else if (letterHeight < availableHeight * MEDIUM_CONTENT_THRESHOLD) {
+                // For medium-length letters, still add some spacer but less aggressive
+                const extraSpace = availableHeight - letterHeight;
+                const spacerHeight = Math.max(0, extraSpace * SPACER_RATIO_FOR_MEDIUM);
+                
+                setNavigationSpacerHeight(spacerHeight);
+                setActionsSpacerHeight(0);
+            } else {
+                setNavigationSpacerHeight(0);
+                setActionsSpacerHeight(0);
+            }
+        };
+        
+        // Calculate on mount and content changes
+        const timeoutId = setTimeout(calculateSpacers, 0);
+        
+        // Recalculate on window resize
+        window.addEventListener('resize', calculateSpacers);
+        
+        return () => {
+            clearTimeout(timeoutId);
+            window.removeEventListener('resize', calculateSpacers);
+        };
+    }, [currentMessage.content, replyBarHeight, walkResult.canReply]);
+
+    return (
+        <>
+        <motion.div
+            className={`${styles.container} ${
+                blur ? progressiveStyles.blur : progressiveStyles.loaded
+            }`}
+            style={{
+                backgroundImage: `url(${backgroundImage})`
+            }}
+            initial={{opacity: 0}}
+            animate={{opacity: 1}}
+            exit={{opacity: 0}}
+            transition={{duration: 0.8}}
+        >
+            <div className={styles.content}>
+                <LetterHeader t={t} />
+
+                <div ref={letterContainerRef}>
+                    <LetterDisplay content={currentMessage.content} />
+                </div>
+
+                {/* Dynamic spacer to push navigation toward middle for short messages */}
+                {navigationSpacerHeight > 0 && (
+                    <div style={{
+                        height: navigationSpacerHeight,
+                        flexShrink: 0,
+                        transition: 'height 0.3s ease'
+                    }} />
+                )}
+
+                <ReplyNavigation
+                    hasReplies={hasReplies}
+                    currentReplyIndex={currentReplyIndex}
+                    repliesLength={walkResult.replies.length}
+                    canNavigatePrevious={canNavigatePrevious}
+                    canNavigateNext={canNavigateNext}
+                    onPreviousReply={handlePreviousReply}
+                    onNextReply={handleNextReply}
+                    t={t}
+                />
+
+                {/* Dynamic spacer to push actions toward middle for short messages */}
+                {actionsSpacerHeight > 0 && (
+                    <div style={{
+                        height: actionsSpacerHeight,
+                        flexShrink: 0,
+                        transition: 'height 0.3s ease'
+                    }} />
+                )}
+
+                <motion.div
+                    className={styles.actions}
+                    initial={{y: 20, opacity: 0}}
+                    animate={{y: 0, opacity: 1}}
+                    transition={{delay: 0.6, duration: 0.6}}
+                >
+                    <Button onClick={onContinueWalking} variant="primary" className={styles.returnButton}>
+                        {t('letter.returnButton')}
+                    </Button>
+                </motion.div>
+
+                {/* Spacer to push content above Reply Bar */}
+                {walkResult.canReply && (
+                    <div key={'spacer'} style={{
+                        height: replyBarHeight > 0 ? replyBarHeight + 16 : 80,
+                        flexShrink: 0
+                    }} />
+                )}
+            </div>
+        </motion.div>
+
+        {walkResult.canReply && walkResult.replyProofKey && (
+            <ReplyComposer
+                replyContent={replyContent}
+                isLoading={isLoading}
+                shouldShowFullScreenButton={shouldShowFullScreenButton()}
+                textareaRef={textareaRef}
+                onReplyChange={handleReplyChange}
+                onSendReply={handleSendReply}
+                onOpenFullScreen={() => setIsFullScreenOpen(true)}
+                t={t}
+                replyBarRef={replyBarRef}
+            />
+        )}
+        
+        <FullScreenEditor
+            isOpen={isFullScreenOpen}
+            replyContent={replyContent}
+            fullScreenTextareaRef={fullScreenTextareaRef}
+            onClose={() => setIsFullScreenOpen(false)}
+            onContentChange={handleFullScreenChange}
+            t={t}
+        />
+        </>
+    );
+}

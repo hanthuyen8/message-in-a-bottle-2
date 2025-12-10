@@ -1,0 +1,64 @@
+{
+  "title": "Lộ trình 2025",
+  "subtitle": "(Có thể sẽ thay đổi)",
+  "labels": {
+    "release": "Phiên bản",
+    "date": "Ngày",
+    "features": "Tính năng",
+    "subscribe": "Đăng ký",
+    "unsubscribe": "Huỷ đăng ký",
+    "email": "Email",
+    "confirm": "Xác nhận",
+    "thanks": "Special thanks",
+    "completed": "Hoàn thành"
+  },
+  "features": {
+    "feat.chat": "Thêm tính năng Chat",
+    "feat.crab_race": "Thêm Trò chơi: Đua cua",
+    "loc.wishing_tree": "Địa điểm mới: Cây Nguyện Ước",
+    "feat.photo_in_letter": "Sử dụng Hình ảnh trong thư",
+    "feat.vibe_audio": "Nhạc/Âm thanh cho vibe của bạn",
+    "loc.lounge": "Địa điểm mới: Phòng Trà",
+    "feat.first_npc": "NPC (Nhân vật) đầu tiên",
+    "feat.stickers": "Sử dụng Sticker trong thư",
+    "feat.translation": "Tự động dịch nội dung thư sang tiếng Anh/Việt"
+  },
+  "roadmap": [
+    {
+      "date": "21 Tháng Chín",
+      "version": "2.0",
+      "features": ["feat.chat", "feat.crab_race"],
+      "completed": true
+    },
+    {
+      "date": "27 Tháng Chín",
+      "version": "2.1",
+      "features": ["loc.wishing_tree", "feat.photo_in_letter"]
+    },
+    {
+      "date": "04 Tháng Mười",
+      "version": "2.2",
+      "features": ["feat.vibe_audio", "loc.lounge"]
+    },
+    {
+      "date": "11 Tháng Mười",
+      "version": "2.3",
+      "features": ["feat.first_npc"]
+    },
+    {
+      "date": "18 Tháng Mười",
+      "version": "2.4",
+      "features": ["feat.stickers", "feat.translation"]
+    }
+  ],
+  "specialThanks": "Kim, Sam, Nekomiya đã giúp đỡ tôi.",
+  "subscriptionTitle": "Đăng ký nhận thư khi tôi có điều gì đó thú vị",
+  "subscriptionDialog": {
+    "subscribeTitle": "Đăng ký nhận tin mới",
+    "unsubscribeTitle": "Huỷ đăng ký",
+    "emailPlaceholder": "Nhập email của bạn...",
+    "cancel": "Huỷ",
+    "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ",
+    "unsubscribeMessage": "Bạn có chắc chắn muốn huỷ đăng ký nhận tin?"
+  }
+}

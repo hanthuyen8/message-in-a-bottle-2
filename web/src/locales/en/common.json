@@ -1,0 +1,170 @@
+{
+  "app": {
+    "title": "Message in a Bottle"
+  },
+  "theme": {
+    "auto": "🌓 Auto Day/Night",
+    "morning": "☀️ Sunrise",
+    "night": "🌙 Midnight"
+  },
+  "language": {
+    "english": "🇺🇸 English",
+    "vietnamese": "🇻🇳 Vietnamese"
+  },
+  "main": {
+    "subtitle": "Write your thoughts, set them adrift upon the sea",
+    "writeButton": "Write a Letter",
+    "beachWalkButton": "Walk along the beach",
+    "helpButton": "What is this?",
+    "roadmapButton": "Roadmap",
+    "lighthouseButton": "Support / Feedback",
+    "mailBoxButton": "📮 Mail Box",
+    "notificationSettings": "🔔 Notification Settings",
+    "help": {
+      "title": "How it works",
+      "paragraph1": "Write a letter about whatever is weighing on your heart. This is a safe space to let your feelings flow.",
+      "paragraph2": "When you're done, your letter will be placed in a bottle and set adrift across a digital ocean. It will drift away, carrying your words with it.",
+      "paragraph3": "This small ritual of writing and letting go may help you release burdens, ease your emotions, or simply be honest with yourself.",
+      "backButton": "Return to the sea"
+    },
+    "version": "Version"
+  },
+  "compose": {
+    "title": "Compose Your Letter",
+    "subtitle": "Write down what rests in your heart...",
+    "placeholder": "Dear ocean,\n\nI want to share with you...",
+    "replyPlaceholder": "To the one who set this bottle adrift,\n\nI wish to leave you a few words...",
+    "backButton": "Go Back",
+    "doneButton": "Done",
+    "previewButton": "Preview",
+    "shortMessage": {
+      "title": "Sometimes just a few words can carry deep meaning...",
+      "sendButton": "Send anyway",
+      "rewriteButton": "Rewrite"
+    },
+    "seal": {
+      "normal": {
+        "label": "Wooden Cork",
+        "description": "An ordinary cork. Nothing can stop someone from opening it."
+      },
+      "steel": {
+        "label": "Steel cap",
+        "description": "So firm. Once closed, the bottle is sealed forever."
+      }
+    }
+  },
+  "preview": {
+    "title": "Preview Your Letter",
+    "subtitle": "Please review your letter before sending...",
+    "backButton": "Back",
+    "sendButton": "Send Letter"
+  },
+  "release": {
+    "bottleAlt": "A bottle with your message floating on the waves",
+    "message": "The bottle has left your hands and now belongs to the sea.",
+    "submessage": "You no longer have to carry it with you.",
+    "replySubmessage": "I hope the ocean knows where to guide it."
+  },
+  "beachWalk": {
+    "intro": "I decide to wander along the white sandy shore…",
+    "introContinue": "I continue wandering along the white sandy shore…",
+    "searching": "Looking for bottles along the beach...",
+    "found": "I stumble upon a bottle washed ashore. I wonder what secrets it holds inside...",
+    "foundSteelSeal": "I stumbled upon a bottle washed ashore. Its cap has been sealed tight...",
+    "foundShell": "I discovered {{count}} beautiful Shell glistening in the sand!",
+    "notFound": "The shore rests in silence, with only the waves endlessly caressing the white sand.",
+    "openButton": "Open the bottle",
+    "lookInside": "Look inside",
+    "closeButton": "Ignore it",
+    "okay": "Okay",
+    "bottleAlt": "A bottle with a message found on the sand",
+    "shellAlt": "A Rainbow Shell found on the sand",
+    "beachAlt": "A peaceful beach scene during your walk",
+    "turnBack": "Return back",
+    "keepWalking": "Keep walking"
+  },
+  "inventory": {
+    "title": "My Backpack",
+    "openInventory": "Open Backpack",
+    "rainbowShell": "Rainbow Shell",
+    "empty": "Totally Empty"
+  },
+  "letter": {
+    "title": "A Message from the Sea",
+    "subtitle": "Someone shared their thoughts with the ocean...",
+    "actionMenu": "Actions",
+    "returnButton": "Return the bottle to the sea",
+    "hasReplies": "This bottle holds more letters.",
+    "composeReply": "Compose Reply",
+    "composeReplyDraft": "Compose Reply (Draft)",
+    "replyWarning": "Each bottle can only hold a limited number of replies. Please write something meaningful.",
+    "replySent": "Your reply has been sealed in the bottle and sent back to the sea.",
+    "previousReply": "Previous",
+    "nextReply": "Next",
+    "replyCount": "Reply {{current}} of {{total}}",
+    "returnWithDraft": {
+      "title": "Unfinished Reply",
+      "message": "Do you want to send your reply before returning the bottle?",
+      "send": "Send",
+      "discard": "Skip"
+    }
+  },
+  "lighthouse": {
+    "title": "The Lighthouse",
+    "intro": "Hello, I'm John, the coast guard of this shore. I'm out on patrol far away. If you need my help, please drop it into the mailbox.",
+    "placeholder": "Dear John, \n\nI need your help with...",
+    "composeButton": "Compose letter",
+    "sendButton": "Send",
+    "sending": "Sending...",
+    "returnButton": "Return",
+    "success": "I've slipped it into the mailbox, hoping he'll return soon.",
+    "error": "Hmm... maybe the waves swept it away!"
+  },
+  "toast": {
+    "newBottle": "A bottle has just been sent into the ocean.",
+    "bottlePicked": "Someone has just discovered a bottle.",
+    "mailboxNew": "A new letter has just been sent to you.",
+    "update": {
+      "available": "A new version is available."
+    }
+  },
+  "notifications": {
+    "title": "Notification Settings",
+    "description": "Choose which notifications you'd like to receive.",
+    "toggle": "Toggle",
+    "save": "Save",
+    "cancel": "Cancel",
+    "desc": {
+      "newBottle": "Someone sends a new bottle into the ocean.",
+      "bottlePicked": "Someone discovers a bottle on the shore.",
+      "mailboxNew": "Someone sends a new letter to your mailbox."
+    }
+  },
+  "mailbox": {
+    "loading": "Loading your mail...",
+    "error": "Failed to load mail",
+    "empty": "Your mailbox is empty.",
+    "emptySubtext": "When someone replies to your feedback, it will appear here.",
+    "sendFeedback": "Send Feedback"
+  },
+  "chat": {
+    "title": "Community Chat",
+    "hide": "Hide Chat",
+    "show": "Show Chat",
+    "connected": "Connected",
+    "reconnecting": "Reconnecting",
+    "disconnected": "Disconnected",
+    "membersOnline": "{{count}} online",
+    "reconnectingAttempt": "Reconnecting... ({{attempt}}/5)",
+    "welcomeMessage": "Welcome to the community! Start a conversation.",
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "sending": "Sending...",
+    "backToHome": "← The Beach"
+  },
+  "common": {
+    "back": "Back",
+    "tryAgain": "Try Again",
+    "loading": "Loading..."
+  }
+}

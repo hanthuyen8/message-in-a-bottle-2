@@ -1,0 +1,1125 @@
+.container {
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 2rem 4rem;
+    position: relative;
+}
+
+.topButtons {
+    position: absolute;
+    top: var(--space-xl);
+    left: var(--space-xl);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+@media (max-width: 480px) {
+    .topButtons {
+        top: var(--space-lg);
+        left: var(--space-lg);
+    }
+}
+
+.content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+}
+
+.header {
+    text-align: center;
+    opacity: 0.6;
+    flex-shrink: 0;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text);
+    margin: 0 0 0.25rem 0;
+    font-family: var(--font-family);
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    font-style: italic;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+.letterContainer {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: height 0.3s ease;
+}
+
+.letter {
+    padding: 2rem;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: align-items 0.3s ease;
+}
+
+.letterTopAligned {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.letterContent {
+    font-size: 1.25rem;
+    line-height: 2.0;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    text-align: left;
+    font-style: italic;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.02em;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling */
+.letterContent::-webkit-scrollbar {
+    width: 8px;
+}
+
+.letterContent::-webkit-scrollbar-track {
+    background: color-mix(in oklab, var(--text) 5%, transparent 95%);
+    border-radius: 4px;
+}
+
+.letterContent::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--text) 20%, transparent 80%);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.letterContent::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--text) 30%, transparent 70%);
+}
+
+/* Firefox scrollbar styling */
+.letterContent {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--text) 20%, transparent 80%) color-mix(in oklab, var(--text) 5%, transparent 95%);
+}
+
+.hasReplies {
+    font-size: 1rem;
+    margin: 0;
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.replyIndicator {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-style: normal;
+    opacity: 0.8;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 0.75rem;
+}
+
+.navigationMobile {
+    position: fixed;
+    bottom: var(--space-lg);
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 var(--space-lg);
+    z-index: 4;
+}
+
+.navArrow {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navArrow:hover:not(:disabled) {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navArrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.navArrow:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring);
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Mobile drawer styles */
+.mobileActionDrawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top-left-radius: var(--border-radius-lg);
+    border-top-right-radius: var(--border-radius-lg);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 6;
+    padding: var(--space-lg) var(--space-lg) var(--space-xl);
+}
+
+.mobileActionDrawer .actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.mobileActionBackdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 5;
+}
+
+.toggleIcon {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: white;
+    display: block;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.navigationFab {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.navigationFab:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.navigationFab:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* Reply Composer Styles */
+.replyComposer {
+    position: fixed;
+    top: 30%;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    z-index: 10;
+    background: linear-gradient(145deg, #FFF9E6 0%, #FFF5DC 100%);
+    border-radius: 16px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.replyComposerFullscreen {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    border-radius: 0;
+    max-height: 100dvh !important;
+    max-height: 100vh !important; /* Fallback for older browsers */
+    height: 100% !important;
+    width: 100vw !important;
+}
+
+.composerHeader {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.composerButton {
+    background: color-mix(in oklab, var(--text) 8%, transparent 92%);
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    font-size: 1.2rem;
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.composerButton:hover {
+    background: color-mix(in oklab, var(--text) 15%, transparent 85%);
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.composerBody {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.composerTextarea {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    resize: none;
+    background: transparent;
+    color: var(--text);
+    overflow-y: auto;
+}
+
+.composerTextarea:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.composerTextarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.composerFooter {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0));
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    flex-shrink: 0;
+}
+
+.modalContent {
+    text-align: center;
+}
+
+.modalMessage {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.modalActions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Morning theme header adjustments for blue backgrounds */
+[data-theme="morning"] .title {
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="morning"] .subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Night theme specific styles */
+[data-theme="night"] .replyComposer {
+    background: linear-gradient(145deg, #1a2332 0%, #151d2a 100%);
+}
+
+[data-theme="night"] .composerHeader,
+[data-theme="night"] .composerFooter {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="night"] .navArrow {
+    background: rgba(0, 0, 0, 0.25);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="night"] .navArrow:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="night"] .replyIndicator {
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--text-muted);
+}
+
+/* Large screens - better text width utilization */
+@media (min-width: 1200px) {
+    .letterContainer {
+        max-width: 1400px;
+    }
+
+    .photoDisplayContainer {
+        max-width: 1400px;
+    }
+
+    .contentWrapper {
+        max-width: 1400px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .letterContent {
+        font-size: 1.35rem;
+        line-height: 2.1;
+    }
+}
+
+@media (min-width: 1600px) {
+    .letterContainer {
+        max-width: 1600px;
+    }
+
+    .photoDisplayContainer {
+        max-width: 1600px;
+    }
+
+    .contentWrapper {
+        max-width: 1600px;
+    }
+
+    .title {
+        font-size: 1.7rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .letterContent {
+        font-size: 1.45rem;
+        line-height: 2.2;
+    }
+}
+
+/* Mobile keyboard handling */
+@media (max-height: 600px) {
+    .replyComposer {
+        top: 0;
+        bottom: 0;
+    }
+
+    .composerHeader {
+        padding: 0.5rem 1rem;
+    }
+
+    .composerBody {
+        padding: 0.75rem;
+    }
+
+    .composerFooter {
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1.5rem 1.5rem 5rem;
+    }
+
+    .title {
+        font-size: 1.3rem;
+    }
+
+    .subtitle {
+        font-size: 0.8rem;
+    }
+
+    .header {
+        margin-bottom: 1rem;
+    }
+
+    .letter {
+        padding: 1.5rem;
+    }
+
+    .letterContent {
+        font-size: 1.1rem;
+        line-height: 1.9;
+    }
+
+    .actions {
+        margin-top: 1rem;
+    }
+
+    .navigation {
+        margin-top: 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .replyIndicator {
+        top: 0.75rem;
+        right: 0.75rem;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem 1rem 6rem;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .title {
+        font-size: 1.2rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .header {
+        margin-bottom: 0.75rem;
+    }
+
+    .letter {
+        padding: 1rem;
+    }
+
+    .letterContent {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .actions {
+        margin-top: 0.75rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .navigation {
+        margin-top: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    .replyIndicator {
+        top: 0.5rem;
+        right: 0.5rem;
+        font-size: 0.65rem;
+        padding: 0.15rem 0.3rem;
+    }
+
+    .replyComposer {
+        top: 25%;
+        left: 2.5%;
+        right: 2.5%;
+        bottom: 2.5%;
+        border-radius: 12px;
+    }
+
+    .replyComposerFullscreen {
+        border-radius: 0;
+    }
+
+    .composerHeader {
+        padding: 0.75rem 1rem;
+    }
+
+    .composerButton {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .composerBody {
+        padding: 1rem;
+    }
+
+    .composerTextarea {
+        font-size: 16px; /* Prevent iOS zoom */
+    }
+
+    .composerFooter {
+        padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0));
+    }
+
+    .modalActions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* Content Wrapper - contains both letter and photo */
+.contentWrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-y: auto;
+    scrollbar-color: #eadbbc #f0f0ee;
+}
+
+/* Mobile content expansion - utilize vertical space better */
+@media (max-width: 480px) {
+    .contentWrapper {
+        flex: 1;
+        min-height: 0; /* Allow flex child to shrink */
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: calc(100dvh - 2rem - 6rem - 3rem); /* Viewport minus container padding minus header space */
+    }
+}
+
+/* Very short screens - add bottom padding to prevent navigation overlap */
+@media (max-width: 480px) and (max-height: 700px) {
+    .contentWrapper {
+        padding-bottom: 80px; /* Space for fixed navigation */
+    }
+}
+
+/* Photo Overlay Container - positioned above letter content */
+.photoOverlayContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2; /* Above LetterContainer */
+    pointer-events: none; /* Allow interactions with content below when slid away */
+}
+
+/* Legacy Photo Display Container - kept for compatibility */
+.photoDisplayContainer {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.photoContent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    pointer-events: auto; /* Re-enable interactions for the photo itself */
+}
+
+/* Photo Frame - vintage polaroid visual style */
+.photoFrame {
+    background: #fff;
+    padding: 20px 20px 60px 20px; /* Extra padding at bottom for polaroid effect */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+    0 16px 64px rgba(0, 0, 0, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    transform: rotate(2deg);
+    max-width: min(80vw, 600px);
+    max-height: min(70vh, 400px);
+    display: flex;
+    flex-direction: column;
+}
+
+.photoWrapper:hover .photoFrame {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2),
+    0 12px 35px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.photo {
+    max-width: 100%;
+    max-height: calc(70vh - 120px); /* Account for polaroid padding and content area */
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+    object-fit: contain;
+}
+
+/* Night theme photo frame */
+[data-theme="night"] .photoFrame {
+    background: #e3e2d2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4),
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="night"] .photoWrapper:hover .photoFrame {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5),
+    0 12px 35px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="morning"] .hasReplies {
+    color: var(--primary);
+    text-shadow: 0 1px 12px #FFFFFF,
+    0 -1px 12px #FFFFFF,
+    1px 0 12px #FFFFFF,
+    -1px 0 12px #FFFFFF;
+}
+
+[data-theme="night"] .hasReplies {
+    color: var(--text);
+    text-shadow: 0 1px 12px #25273e,
+    0 -1px 12px #25273e,
+    1px 0 12px #25273e,
+    -1px 0 12px #25273e;
+}
+
+/* Likes Section */
+.likesSection {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    margin-top: auto;
+}
+
+.likesCluster {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.likesButton {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(240, 231, 215, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 24px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.likesButton:hover:not(.likesButtonDisabled) {
+    background: rgba(240, 231, 215, 0.5);
+    border-color: rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.likesButtonDisabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.shellIcon {
+    width: 24px;
+    height: 24px;
+    opacity: 0.9;
+}
+
+.likesCount {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text);
+    min-width: 24px;
+    text-align: center;
+}
+
+.cancelButton {
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ff4444;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 0;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cancelButton:hover {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: rgba(255, 0, 0, 0.3);
+    transform: scale(1.1);
+}
+
+/* Night theme adjustments */
+[data-theme="night"] .likesButton {
+    background: rgba(3, 13, 55, 0.3);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="night"] .likesButton:hover:not(.likesButtonDisabled) {
+    background: rgba(3, 13, 55, 0.85);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="night"] .cancelButton {
+    background: rgba(255, 0, 0, 0.15);
+    border-color: rgba(255, 0, 0, 0.25);
+}
+
+[data-theme="night"] .cancelButton:hover {
+    background: rgba(255, 0, 0, 0.25);
+    border-color: rgba(255, 0, 0, 0.35);
+}
+
+/* Mobile Bottom Drawer Styles */
+.mobileBottomDrawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top-left-radius: var(--border-radius-lg);
+    border-top-right-radius: var(--border-radius-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 6;
+    padding: var(--space-lg) var(--space-lg) calc(var(--space-xl) + env(safe-area-inset-bottom, 0));
+}
+
+.mobileBottomBarButtons {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.mobileBottomBarButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: var(--space-sm);
+    border-radius: var(--border-radius);
+    transition: all 0.2s ease;
+    color: var(--text);
+    min-width: 60px;
+}
+
+.mobileBottomBarButton:hover:not(.buttonDisabled) {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.mobileBottomBarButton:active:not(.buttonDisabled) {
+    transform: translateY(0);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.mobileBottomBarIcon {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.mobileBottomBarLabel {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.buttonDisabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.buttonDisabled:hover {
+    background: none !important;
+    transform: none !important;
+}
+
+/* Night theme adjustments for mobile bottom drawer */
+[data-theme="night"] .mobileBottomDrawer {
+    background: rgba(11, 20, 36, 0.95);
+    border-top-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="night"] .mobileBottomBarButton:hover:not(.buttonDisabled) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="night"] .mobileBottomBarButton:active:not(.buttonDisabled) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="night"] .contentWrapper {
+    scrollbar-color: #2f4463 #25273e;
+}
+
+/* Tablets - balance photo and letter heights */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .photoFrame {
+        max-width: min(85vw, 600px);
+        max-height: min(65vh, 500px);
+    }
+
+    .photo {
+        max-height: calc(65vh - 120px);
+    }
+
+    .contentWrapper {
+        min-height: 65vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .photoWrapper {
+        width: 140px;
+        top: 6rem;
+        right: 2rem;
+        transform: rotate(3deg);
+    }
+
+    .photoFrame {
+        padding: 15px 15px 45px 15px;
+        max-width: min(90vw, 500px);
+        max-height: min(60vh, 350px);
+    }
+
+    .photo {
+        max-height: calc(60vh - 90px);
+    }
+
+    .photoContent {
+        padding: 1.5rem;
+    }
+
+    .likesSection {
+        padding-top: 0.75rem;
+    }
+
+    .shellIcon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .likesCount {
+        font-size: 1rem;
+    }
+
+    .cancelButton {
+        width: 32px;
+        height: 32px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Short screens - prevent content from being cropped */
+@media (max-height: 700px) {
+    .container {
+        padding: 1rem 1rem 2rem;
+    }
+
+    .header {
+        margin-bottom: 0.75rem;
+    }
+
+    .contentWrapper {
+        /* Removed max-height restriction to allow expansion on mobile */
+        flex: 1;
+    }
+
+    .navigation {
+        margin-top: 0.5rem;
+    }
+
+    .actions {
+        margin-top: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .photoFrame {
+        max-height: min(45vh, 250px);
+    }
+
+    .photo {
+        max-height: calc(45vh - 72px);
+    }
+}
+
+@media (max-width: 480px) {
+    .photoWrapper {
+        width: 110px;
+        top: 5rem;
+        right: 1.5rem;
+        transform: rotate(2deg);
+    }
+
+    .photoFrame {
+        padding: 12px 12px 36px 12px;
+        max-width: min(90vw, 400px);
+        max-height: min(50vh, 300px);
+        transform: rotate(1deg);
+    }
+
+    .photo {
+        max-height: calc(50vh - 72px);
+    }
+
+    .photoContent {
+        padding: 1rem;
+    }
+
+    .likesSection {
+        padding-top: 0.5rem;
+    }
+
+    .likesButton {
+        padding: 0.6rem 0.8rem;
+        gap: 0.6rem;
+    }
+
+    .shellIcon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .likesCount {
+        font-size: 0.9rem;
+    }
+
+    .cancelButton {
+        width: 28px;
+        height: 28px;
+        font-size: 1.1rem;
+    }
+}

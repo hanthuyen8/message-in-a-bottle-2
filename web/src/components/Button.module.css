@@ -1,0 +1,163 @@
+.button {
+  --pad-x: 18px;
+  --pad-y: 12px;
+  --radius: 14px;
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text);
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 255, 255, 0.88), 
+    color-mix(in oklab, var(--bg) 60%, white 40%)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 
+    0 4px 16px rgba(15, 37, 69, 0.15),
+    0 2px 8px rgba(15, 37, 69, 0.12),
+    0 1px 3px rgba(15, 37, 69, 0.08);
+  padding: var(--pad-y) var(--pad-x);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  font-family: inherit;
+  font-variation-settings: inherit;
+}
+
+.button:active {
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px var(--ring),
+    0 0 0 6px color-mix(in oklab, var(--ring) 60%, transparent 40%);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Loading state */
+.loading {
+  position: relative;
+}
+
+.loadingText {
+  opacity: 0.7;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Primary variant */
+.primary {
+  color: white;
+  background: linear-gradient(
+    180deg,
+    var(--primary),
+    color-mix(in oklab, var(--primary) 85%, black 15%)
+  );
+  border: 1px solid color-mix(in oklab, var(--primary) 80%, black 20%);
+}
+
+.primary:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary) 95%, white 5%),
+    color-mix(in oklab, var(--primary) 90%, black 10%)
+  );
+  box-shadow: 
+    0 6px 20px rgba(15, 37, 69, 0.2),
+    0 3px 12px rgba(15, 37, 69, 0.15),
+    0 1px 4px rgba(15, 37, 69, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Secondary variant */
+.secondary {
+  color: white;
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    color-mix(in oklab, var(--accent) 85%, black 15%)
+  );
+  border: 1px solid color-mix(in oklab, var(--accent) 80%, black 20%);
+}
+
+.secondary:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--accent) 95%, white 5%),
+    color-mix(in oklab, var(--accent) 90%, black 10%)
+  );
+  box-shadow: 
+    0 6px 20px rgba(15, 37, 69, 0.2),
+    0 3px 12px rgba(15, 37, 69, 0.15),
+    0 1px 4px rgba(15, 37, 69, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Ghost variant */
+.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.ghost:hover {
+  background: color-mix(in oklab, var(--surface) 60%, transparent 40%);
+}
+
+/* Night theme adjustments */
+[data-theme="night"] .primary {
+  background: linear-gradient(
+    180deg,
+    var(--primary-deep),
+    color-mix(in oklab, var(--primary-deep) 85%, black 15%)
+  );
+  border: 1px solid color-mix(in oklab, var(--primary-deep) 80%, black 20%);
+}
+
+[data-theme="night"] .primary:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--primary-deep) 95%, white 5%),
+    color-mix(in oklab, var(--primary-deep) 90%, black 10%)
+  );
+}
+
+/* Night theme enhanced shadows */
+[data-theme="night"] .button {
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.3),
+    0 3px 12px rgba(0, 0, 0, 0.2),
+    0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="night"] .primary:hover,
+[data-theme="night"] .secondary:hover {
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+}

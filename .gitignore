@@ -1,0 +1,13 @@
+resources/
+**/.env
+**/.env.production
+**/.env.test
+*.apk
+.idea
+web/dist-test/
+games/crab/simulations/output/
+**/deploy.sh
+/.claude/
+admin/android/
+**/dist/
+**/node_modules

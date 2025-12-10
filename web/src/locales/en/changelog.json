@@ -1,0 +1,11 @@
+{
+  "whatsNew": {
+    "title": "What's New",
+    "version": "Version 2.0",
+    "features": {
+      "chat": "Added Chat feature",
+      "crabRace": "Added Fair's Game: Crab Race"
+    },
+    "closeButton": "Close"
+  }
+}

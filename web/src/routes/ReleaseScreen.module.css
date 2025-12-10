@@ -1,0 +1,117 @@
+.container {
+  width: 100%;
+  height: 100dvh;
+  height: 100vh; /* Fallback for older browsers */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    color-mix(in oklab, var(--bg) 90%, var(--primary-soft) 10%) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="night"] .container {
+  background: linear-gradient(
+    180deg,
+    var(--bg) 0%,
+    color-mix(in oklab, var(--bg) 90%, var(--primary) 10%) 100%
+  );
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+  text-align: center;
+  padding: var(--space-xl);
+  max-width: 800px;
+  width: 100%;
+}
+
+.bottleContainer {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+}
+
+.bottle {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
+}
+
+[data-theme="night"] .bottle {
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.4));
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 600px;
+}
+
+.text {
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-variation-settings: "opsz" 44, "wdth" 100;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.subtext {
+  font-size: 1.125rem;
+  font-variation-settings: "opsz" 36, "wdth" 100;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-soft),
+    var(--primary)
+  );
+  border-radius: 2px 2px 0 0;
+}
+
+[data-theme="night"] .progressBar {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--primary-deep)
+  );
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .content {
+    gap: var(--space-2xl);
+    padding: var(--space-lg);
+  }
+  
+  .bottleContainer {
+    max-width: 300px;
+  }
+  
+  .text {
+    font-size: 1.125rem;
+  }
+  
+  .subtext {
+    font-size: 1rem;
+  }
+}

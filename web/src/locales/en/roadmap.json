@@ -1,0 +1,64 @@
+{
+  "title": "Roadmap 2025",
+  "subtitle": "(Possible future adjustments)",
+  "labels": {
+    "release": "Version",
+    "date": "Date",
+    "features": "Features",
+    "subscribe": "Subscribe",
+    "unsubscribe": "Unsubscribe",
+    "email": "Email",
+    "confirm": "Confirm",
+    "thanks": "Special thanks",
+    "completed": "Completed"
+  },
+  "features": {
+    "feat.chat": "Added Chat feature",
+    "feat.crab_race": "Added Fair's Game: Crab Race",
+    "loc.wishing_tree": "New location: Wishing Tree",
+    "feat.photo_in_letter": "Use Photo in letters",
+    "feat.vibe_audio": "Music/Sound effect for your vibe",
+    "loc.lounge": "New location: Lounge Bar",
+    "feat.first_npc": "First NPC (Non Player Character)",
+    "feat.stickers": "Use Stickers in letters",
+    "feat.translation": "Automatically translate letter content into English/Vietnamese"
+  },
+  "roadmap": [
+    {
+      "date": "21 September",
+      "version": "2.0",
+      "features": ["feat.chat", "feat.crab_race"],
+      "completed": true
+    },
+    {
+      "date": "27 September",
+      "version": "2.1",
+      "features": ["loc.wishing_tree", "feat.photo_in_letter"]
+    },
+    {
+      "date": "04 October",
+      "version": "2.2",
+      "features": ["feat.vibe_audio", "loc.lounge"]
+    },
+    {
+      "date": "11 October",
+      "version": "2.3",
+      "features": ["feat.first_npc"]
+    },
+    {
+      "date": "18 October",
+      "version": "2.4",
+      "features": ["feat.stickers", "feat.translation"]
+    }
+  ],
+  "specialThanks": "Kim, Sam, Nekomiya for supporting me.",
+  "subscriptionTitle": "Subscribe to receive letters when I have something interesting",
+  "subscriptionDialog": {
+    "subscribeTitle": "Subscribe to updates",
+    "unsubscribeTitle": "Unsubscribe from updates",
+    "emailPlaceholder": "Enter your email...",
+    "cancel": "Cancel",
+    "invalidEmail": "Please enter a valid email address",
+    "unsubscribeMessage": "Are you sure you want to unsubscribe from updates?"
+  }
+}

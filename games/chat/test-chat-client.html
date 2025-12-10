@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat WebSocket Test Client</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .response {
+            background-color: #e3f2fd;
+        }
+        .broadcast {
+            background-color: #f3e5f5;
+        }
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        input, button {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        button {
+            background-color: #4caf50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .status {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 3px;
+        }
+        .connected {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+        .disconnected {
+            background-color: #ffcdd2;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chat WebSocket Test Client</h1>
+
+        <div class="section">
+            <h3>Connection Status</h3>
+            <div id="status" class="status disconnected">Disconnected</div>
+            <div class="controls">
+                <button id="connectBtn" onclick="connect()">Connect</button>
+                <button id="disconnectBtn" onclick="disconnect()" disabled>Disconnect</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Session Info</h3>
+            <div>Session ID: <span id="sessionId">Not joined</span></div>
+            <div>Author ID: <span id="authorId">Not assigned</span></div>
+            <div>Total Members: <span id="totalMembers">0</span></div>
+        </div>
+
+        <div class="section">
+            <h3>Chat Actions</h3>
+            <div class="controls">
+                <button id="joinBtn" onclick="joinChat()" disabled>Join Chat</button>
+                <button id="historyBtn" onclick="getChatHistory()" disabled>Get History</button>
+            </div>
+            <div class="controls" style="margin-top: 10px;">
+                <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                <button id="sendBtn" onclick="sendMessage()" disabled>Send Message</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Messages</h3>
+            <div id="messages" class="messages"></div>
+            <button onclick="clearMessages()">Clear Messages</button>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let sessionId = null;
+        let authorId = null;
+        let requestId = 1;
+
+        function connect() {
+            ws = new WebSocket('ws://localhost:8889');
+
+            ws.onopen = function() {
+                updateStatus('Connected', true);
+                document.getElementById('joinBtn').disabled = false;
+                addMessage('System: Connected to chat server', 'response');
+            };
+
+            ws.onclose = function() {
+                updateStatus('Disconnected', false);
+                resetSession();
+                addMessage('System: Disconnected from chat server', 'error');
+            };
+
+            ws.onerror = function(error) {
+                addMessage('System: Connection error - ' + error, 'error');
+            };
+
+            ws.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    handleMessage(data);
+                } catch (error) {
+                    addMessage('System: Failed to parse message - ' + error, 'error');
+                }
+            };
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+            }
+        }
+
+        function updateStatus(status, connected) {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = status;
+            statusEl.className = 'status ' + (connected ? 'connected' : 'disconnected');
+
+            document.getElementById('connectBtn').disabled = connected;
+            document.getElementById('disconnectBtn').disabled = !connected;
+        }
+
+        function resetSession() {
+            sessionId = null;
+            authorId = null;
+            document.getElementById('sessionId').textContent = 'Not joined';
+            document.getElementById('authorId').textContent = 'Not assigned';
+            document.getElementById('totalMembers').textContent = '0';
+
+            document.getElementById('joinBtn').disabled = true;
+            document.getElementById('historyBtn').disabled = true;
+            document.getElementById('sendBtn').disabled = true;
+            document.getElementById('messageInput').disabled = true;
+        }
+
+        function joinChat() {
+            if (!ws) return;
+
+            const request = {
+                sId: '',
+                rId: requestId++,
+                cmd: 'join-chat',
+                data: {}
+            };
+
+            ws.send(JSON.stringify(request));
+            addMessage('Sent: join-chat request', 'response');
+        }
+
+        function sendMessage() {
+            if (!ws || !sessionId) return;
+
+            const messageInput = document.getElementById('messageInput');
+            const content = messageInput.value.trim();
+            if (!content) return;
+
+            const request = {
+                sId: sessionId,
+                rId: requestId++,
+                cmd: 'send-chat-msg',
+                data: { content: content }
+            };
+
+            ws.send(JSON.stringify(request));
+            addMessage('Sent: ' + content, 'response');
+            messageInput.value = '';
+        }
+
+        function getChatHistory() {
+            if (!ws || !sessionId) return;
+
+            const request = {
+                sId: sessionId,
+                rId: requestId++,
+                cmd: 'get-chat-history',
+                data: {}
+            };
+
+            ws.send(JSON.stringify(request));
+            addMessage('Sent: get-chat-history request', 'response');
+        }
+
+        function handleMessage(data) {
+            // Check if it's a server response (has rId)
+            if (data.hasOwnProperty('rId')) {
+                handleResponse(data);
+            } else {
+                // It's a server broadcast
+                handleBroadcast(data);
+            }
+        }
+
+        function handleResponse(response) {
+            // Handle 401 unauthorized - session expired
+            if (!response.success && response.error === '401') {
+                addMessage('Session expired. Rejoining chat...', 'error');
+                resetSession();
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    joinChat();
+                }
+                return;
+            }
+
+            if (response.success) {
+                addMessage('Response: ' + JSON.stringify(response.data), 'response');
+
+                // Handle join-chat response
+                if (response.data && response.data.sId) {
+                    sessionId = response.data.sId;
+                    authorId = response.data.authorId;
+
+                    document.getElementById('sessionId').textContent = sessionId;
+                    document.getElementById('authorId').textContent = authorId;
+                    document.getElementById('totalMembers').textContent = response.data.totalMember;
+
+                    document.getElementById('historyBtn').disabled = false;
+                    document.getElementById('sendBtn').disabled = false;
+                    document.getElementById('messageInput').disabled = false;
+                }
+
+                // Handle chat history response
+                if (response.data && response.data.messages) {
+                    addMessage('Chat History:', 'response');
+                    response.data.messages.forEach(msg => {
+                        const timestamp = msg.timestamp ? formatTimestamp(msg.timestamp) : 'N/A';
+                        addMessage(`[${msg.id}] ${timestamp} Author ${msg.authorId}: ${msg.content}`, 'response');
+                    });
+
+                    // Update total members if provided
+                    if (response.data.totalMember !== undefined) {
+                        document.getElementById('totalMembers').textContent = response.data.totalMember;
+                    }
+                }
+            } else {
+                addMessage('Error: ' + response.error, 'error');
+            }
+        }
+
+        function handleBroadcast(broadcast) {
+            addMessage('Broadcast: ' + broadcast.cmd, 'broadcast');
+
+            if (broadcast.cmd === 'new-chat-msg') {
+                const messages = broadcast.data.messages;
+                const lastMessage = messages[messages.length - 1];
+                if (lastMessage) {
+                    const timestamp = lastMessage.timestamp ? formatTimestamp(lastMessage.timestamp) : 'N/A';
+                    addMessage(`New Message [${lastMessage.id}] ${timestamp} Author ${lastMessage.authorId}: ${lastMessage.content}`, 'broadcast');
+                }
+            } else if (broadcast.cmd === 'member-event') {
+                const data = broadcast.data;
+                document.getElementById('totalMembers').textContent = data.totalMember;
+
+                if (data.newJoined.length > 0) {
+                    addMessage(`Members joined: ${data.newJoined.join(', ')}`, 'broadcast');
+                }
+                if (data.newLeaved.length > 0) {
+                    addMessage(`Members left: ${data.newLeaved.join(', ')}`, 'broadcast');
+                }
+            } else {
+                addMessage('Data: ' + JSON.stringify(broadcast.data), 'broadcast');
+            }
+        }
+
+        function addMessage(text, type) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + type;
+            messageDiv.textContent = new Date().toLocaleTimeString() + ' - ' + text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function clearMessages() {
+            document.getElementById('messages').innerHTML = '';
+        }
+
+        function formatTimestamp(epochMs) {
+            const date = new Date(epochMs);
+            return date.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // Allow sending message with Enter key
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+.container {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 20px 20px 20px;
+    padding-top: 40px;
+    overflow-y: auto;
+}
+
+.content {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 32px;
+    width: 100%;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    opacity: 1;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    font-family: var(--font-family);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.roadmapSection {
+    margin-bottom: 32px;
+}
+
+.roadmapList {
+    margin-bottom: 0;
+}
+
+.roadmapItem {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.roadmapItem:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.roadmapItem:last-child {
+    margin-bottom: 0;
+}
+
+.roadmapItem.completed {
+    background: var(--surface-success);
+    border-color: var(--border-success);
+    position: relative;
+    overflow: hidden;
+}
+
+.roadmapItem.completed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 1;
+}
+
+.roadmapItem.completed .itemVersion {
+    background: var(--primary);
+    color: white;
+}
+
+.roadmapItem.completed .feature {
+    color: var(--text-primary);
+}
+
+.completedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.completedBadge::before {
+    content: '✓';
+    font-weight: bold;
+}
+
+.itemHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.itemDate {
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: var(--accent);
+    color: var(--text);
+    padding: 4px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.itemVersion {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 1.1rem;
+    padding: 4px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.itemFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.feature {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-left: 8px;
+}
+
+.specialThanksSection {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 0;
+    text-align: center;
+}
+
+.specialThanks {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.specialThanks strong {
+    color: var(--text-primary);
+}
+
+.subscriptionSection {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.subscriptionTitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.subscriptionButtons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.subscriptionButton {
+    min-width: 120px;
+}
+
+
+.subscriptionDialog {
+    text-align: center;
+    min-width: 300px;
+}
+
+.dialogTitle {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin: 0 0 24px 0;
+    font-weight: 600;
+}
+
+.dialogContent {
+    margin-bottom: 24px;
+}
+
+.emailInput {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.emailInput:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.emailInput::placeholder {
+    color: var(--text-muted);
+}
+
+.errorMessage {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid rgba(255, 75, 75, 0.3);
+    border-radius: 8px;
+    color: #d32f2f;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.dialogActions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Small height screens optimization */
+@media (max-height: 700px) {
+    .container {
+        padding-top: 20px;
+    }
+
+    .card {
+        margin-top: 0;
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+        padding-top: 20px;
+    }
+
+    .card {
+        padding: 24px;
+        margin-top: 20px;
+    }
+
+    .header {
+        margin-bottom: 24px;
+    }
+
+    .title {
+        font-size: 2rem;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .itemHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .subscriptionTitle {
+        font-size: 1rem;
+    }
+
+    .subscriptionButtons {
+        flex-direction: column;
+    }
+
+    .subscriptionButton {
+        width: 100%;
+    }
+
+    .dialogActions {
+        flex-direction: column;
+    }
+
+    .dialogActions button {
+        width: 100%;
+    }
+}
+
+/* Desktop two-column layout for larger screens */
+@media (min-width: 1024px) {
+    .content {
+        max-width: 800px;
+    }
+
+    .roadmapList {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .roadmapItem {
+        height: fit-content;
+    }
+}
+
+/* Desktop with small height */
+@media (min-width: 1024px) and (max-height: 700px) {
+    .container {
+        padding-top: 20px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .header {
+        margin-bottom: 24px;
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+}
+
+.closeButton {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #E85454;
+    border: none;
+    font-size: 28px;
+    font-weight: 300;
+    color: #FFFFFF;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(232, 84, 84, 0.3);
+}
+
+.closeButton:hover {
+    background: #D73C3C;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(232, 84, 84, 0.4);
+}
+
+[data-theme="night"] .closeButton {
+    background: #FF6B6B;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+[data-theme="night"] .closeButton:hover {
+    background: #FF5252;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}

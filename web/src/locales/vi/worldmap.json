@@ -1,0 +1,28 @@
+{
+  "title": "Bản Đồ Khu Vực",
+  "subtitle": "",
+  "backButton": "Quay lại",
+  "locations": {
+    "souvenirShop": {
+      "name": "Quầy Lưu Niệm",
+      "description": ""
+    },
+    "trashBin": {
+      "name": "Thùng Rác",
+      "description": "Bảo vệ đại dương"
+    },
+    "bulletinBoard": {
+      "name": "Bảng Thông Báo",
+      "description": "Cuộc đua cua đang diễn ra! Nhấp để tham gia."
+    },
+    "lighthouse": {
+      "name": "Ngọn Hải Đăng",
+      "description": ""
+    }
+  },
+  "modal": {
+    "goToButton": "Ghé thăm",
+    "temporarilyClosed": "Chưa mở cửa",
+    "closeButton": "Đóng"
+  }
+}

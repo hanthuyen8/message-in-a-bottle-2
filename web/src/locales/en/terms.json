@@ -1,0 +1,28 @@
+{
+  "title": "Terms of Use",
+  "lastUpdated": "Last Updated: August 2025",
+  "owner": "Owner: Xeko Blue Cat (https://xeko.app)",
+  "intro": "By using this website, you agree to the following terms:",
+  "sections": {
+    "userContent": {
+      "title": "1. User Content",
+      "points": [
+        "By posting a letter, you grant us the right to share your letter with other users.",
+        "We will never attach or expose your identity unless you voluntarily include personal details in your letter."
+      ]
+    },
+    "responsibility": {
+      "title": "2. Responsibility",
+      "points": [
+        "You are responsible for the content of the letters you write. Please avoid offensive, unlawful, or harmful content.",
+        "We reserve the right to remove content that violates these guidelines."
+      ]
+    },
+    "availability": {
+      "title": "3. No Guarantee of Availability",
+      "points": [
+        "This is an experimental service provided \"as is.\" We may update, suspend, or discontinue the service at any time."
+      ]
+    }
+  }
+}

@@ -1,0 +1,137 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    120% 120% at 50% 20%, 
+    rgba(10, 20, 40, 0.28), 
+    rgba(5, 10, 20, 0.55)
+  );
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.transparentBackdrop {
+  position: fixed;
+  inset: 0;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: var(--modal-width);
+  z-index: 1001;
+}
+
+.card {
+  width: 100%;
+  position: relative;
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 250, 245, 0.9),
+    rgba(255, 248, 240, 0.9)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  padding: 28px 26px;
+  font-family: "MerriweatherSansVar", sans-serif;
+}
+
+.title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+  text-align: center;
+}
+
+.body {
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Background image support */
+.withBackground {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(255, 250, 245, 0.65),
+    rgba(255, 248, 240, 0.65)
+  );
+  border-radius: var(--radius-xl);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.closeButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text);
+}
+
+[data-theme="night"] .closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Night theme adjustments */
+[data-theme="night"] .card {
+  background: linear-gradient(
+    180deg, 
+    rgba(16, 27, 49, 0.9),
+    rgba(11, 20, 36, 0.9)
+  );
+  border: 1px solid var(--border);
+}
+
+[data-theme="night"] .overlay {
+  background: linear-gradient(
+    180deg, 
+    rgba(16, 27, 49, 0.70),
+    rgba(11, 20, 36, 0.70)
+  );
+}
+
+[data-theme="night"] .transparentCard {
+  background: rgba(16, 27, 49, 0.25);
+  border: 1px solid rgba(143, 183, 255, 0.2);
+}

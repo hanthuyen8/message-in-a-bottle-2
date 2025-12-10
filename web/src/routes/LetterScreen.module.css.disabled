@@ -1,0 +1,579 @@
+/* Main scrollable container - like SimpleScrollTest but with structure */
+.container {
+  height: 100dvh;
+  height: 100vh; /* Fallback for older browsers */
+  overflow: auto;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  position: relative;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  text-align: center;
+  opacity: 0.6;
+  flex-shrink: 0;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #3a3a3a !important;
+  margin: 0 0 0.25rem 0;
+  font-family: var(--font-family);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #4a4a4a !important;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.letterContainer {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.letter {
+  padding: 2rem;
+  width: 100%;
+  position: relative;
+}
+
+.letterContent {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  line-height: 2.0;
+  color: #2c2c2c !important;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: center;
+  font-style: italic;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.02em;
+  width: 100%;
+}
+
+/* Custom scrollbar styling for container */
+.container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Firefox scrollbar styling */
+.container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.navArrow {
+  background: none;
+  border: none;
+  color: #5a5a5a;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navArrow:hover:not(:disabled) {
+  color: #2c2c2c;
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.navArrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.hasReplies {
+  font-size: 0.9rem;
+  color: #5a5a5a !important;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 0.9;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.returnButton {
+  max-width: 300px;
+}
+
+/* Reply Bar Styles */
+.replyBar {
+  position: fixed;
+  bottom: 0;
+  bottom: env(safe-area-inset-bottom, 0);
+  left: 0;
+  right: 0;
+  background: rgba(248, 250, 252, 0.95); /* Fixed neutral light background, not theme white */
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+  z-index: 1000;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.replyContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.replyTextarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 200px; /* ~10 lines at 20px line-height */
+  padding: 12px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 24px;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  background: #ffffff; /* Fixed white background, not theme dependent */
+  color: #2c2c2c; /* Always dark text for readability */
+  transition: all 0.2s ease;
+  overflow-y: hidden; /* Will be set to auto when exceeds max-height */
+}
+
+.replyTextarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.1);
+}
+
+.replyTextarea::placeholder {
+  color: rgba(0, 0, 0, 0.4);
+  font-style: italic;
+}
+
+.sendButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff; /* Fixed white background, not theme dependent */
+  color: #2c2c2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #f8f8f8;
+  color: #1a1a1a;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fullScreenButton {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #2c2c2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.fullScreenButton img {
+  filter: brightness(0);
+  transition: filter 0.2s ease;
+}
+
+.fullScreenButton:hover {
+  transform: scale(1.05);
+}
+
+.fullScreenButton:hover img {
+  filter: brightness(0) invert(0.8);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* True Full Screen Editor Styles */
+.fullScreenOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 20, 40, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.fullScreenEditor {
+  width: 100%;
+  height: 100%;
+  max-width: 800px;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #FEFDFB 0%, #F9F7F4 100%);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.fullScreenHeader {
+  position: relative;
+  flex-shrink: 0;
+  height: 0;
+  z-index: 10;
+}
+
+.fullScreenTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(44, 40, 38, 0.08);
+  border: none;
+  color: #2C2826;
+  cursor: pointer;
+  padding: 0.75rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  opacity: 0.8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: rgba(44, 40, 38, 0.15);
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+.fullScreenTextarea {
+  flex: 1;
+  padding: 2rem;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  resize: none;
+  background: transparent;
+  color: #2C2826;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.fullScreenTextarea:focus {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+.fullScreenTextarea::placeholder {
+  color: rgba(44, 40, 38, 0.4);
+  font-style: italic;
+}
+
+.fullScreenActions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.8rem;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  .letter {
+    padding: 1.5rem;
+  }
+
+  .letterContent {
+    font-size: 1.1rem;
+    line-height: 1.9;
+  }
+
+  .actions {
+    margin-top: 1rem;
+  }
+  
+  .navigation {
+    margin-top: 0.75rem;
+    gap: 0.75rem;
+  }
+  
+  .replyBar {
+    padding: 0.75rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0));
+  }
+  
+  .replyContainer {
+    gap: 0.5rem;
+  }
+  
+  .replyTextarea {
+    font-size: 16px; /* Prevent iOS zoom */
+    padding: 10px 14px;
+    border-radius: 20px;
+  }
+  
+  .sendButton {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .fullScreenButton {
+    top: 0;
+    right: 3px;
+    width: 24px;
+    height: 24px;
+  }
+  
+  .fullScreenOverlay {
+    padding: 0.5rem;
+  }
+  
+  .fullScreenEditor {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 8px;
+  }
+  
+  .closeButton {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 36px;
+    height: 36px;
+    padding: 0.5rem;
+  }
+  
+  .fullScreenTextarea {
+    padding: 1.5rem;
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+  
+  .fullScreenActions {
+    padding: 1rem;
+  }
+}
+
+/* Medium mobile devices */
+@media (max-width: 640px) {
+  .fullScreenOverlay {
+    padding: 0.25rem;
+  }
+  
+  .fullScreenEditor {
+    border-radius: 6px;
+  }
+
+  .closeButton {
+    top: 0.625rem;
+    right: 0.625rem;
+    width: 34px;
+    height: 34px;
+  }
+
+  .fullScreenTextarea {
+    padding: 1.25rem;
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+
+  .fullScreenActions {
+    padding: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.75rem;
+  }
+
+  .header {
+    margin-bottom: 0.75rem;
+  }
+
+  .letter {
+    padding: 1rem;
+  }
+
+  .letterContent {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .actions {
+    margin-top: 0.75rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .navigation {
+    margin-top: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .fullScreenOverlay {
+    padding: 0;
+  }
+  
+  .fullScreenEditor {
+    border-radius: 0; /* Edge-to-edge on very small screens */
+  }
+
+  .closeButton {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 32px;
+    height: 32px;
+  }
+
+  .fullScreenTextarea {
+    padding: 1rem;
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+
+  .fullScreenActions {
+    padding: 0.75rem;
+  }
+}
+
+/* No theme variations - LetterScreen should not apply theme colors */
+

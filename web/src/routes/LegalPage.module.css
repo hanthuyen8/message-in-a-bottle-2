@@ -1,0 +1,151 @@
+/* Legal page styling */
+.container {
+  width: 100%;
+  height: 100dvh;
+  height: 100vh; /* Fallback for older browsers */
+  background: var(--compose-bg);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  margin-bottom: 2rem;
+  align-self: flex-start;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.backButton:hover {
+  opacity: 1;
+}
+
+.document {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  margin-bottom: 2rem;
+}
+
+[data-theme="night"] .document {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.title {
+  font-family: var(--font-family);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 1rem 0;
+  text-align: center;
+}
+
+.meta {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+}
+
+.intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 2rem 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.section {
+  margin: 2rem 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0 0 1rem 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.listItem {
+  padding: 0.5rem 0;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.listItem::before {
+  content: '•';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .content {
+    padding: 1rem;
+  }
+
+  .document {
+    padding: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.125rem;
+  }
+}
+
+/* Scrollbar styling */
+.content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  opacity: 1;
+}

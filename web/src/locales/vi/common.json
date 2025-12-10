@@ -1,0 +1,170 @@
+{
+  "app": {
+    "title": "Thông Điệp Trong Chai"
+  },
+  "theme": {
+    "auto": "🌓 Auto Ngày/Đêm",
+    "morning": "☀️ Bình minh",
+    "night": "🌙 Đêm khuya"
+  },
+  "language": {
+    "english": "🇺🇸 English",
+    "vietnamese": "🇻🇳 Tiếng Việt"
+  },
+  "main": {
+    "subtitle": "Viết ra những tâm sự, thả chúng theo sóng biển",
+    "writeButton": "Viết Thư",
+    "beachWalkButton": "Dạo bước bãi biển",
+    "helpButton": "Đây là gì?",
+    "roadmapButton": "Lộ trình phát triển",
+    "lighthouseButton": "Hỗ trợ / Phản hồi",
+    "mailBoxButton": "📮 Hộp Thư",
+    "notificationSettings": "🔔 Cài Đặt Thông Báo",
+    "help": {
+      "title": "Cách sử dụng",
+      "paragraph1": "Hãy viết một lá thư về bất cứ điều gì đang chất chứa trong lòng. Đây là không gian an toàn để bạn trải lòng và sẻ chia.",
+      "paragraph2": "Khi viết xong, lá thư của bạn sẽ được đặt trong một chiếc chai và thả trôi ra đại dương số. Nó sẽ lênh đênh, mang theo những lời nhắn nhủ của bạn.",
+      "paragraph3": "Nghi thức viết rồi thả đi này có thể giúp bạn buông bỏ gánh nặng, lắng dịu cảm xúc, hay đơn giản là được sống thật với chính mình.",
+      "backButton": "Trở về biển"
+    },
+    "version": "Phiên bản"
+  },
+  "compose": {
+    "title": "Soạn Lá Thư Của Bạn",
+    "subtitle": "Hãy viết ra những gì chất chứa trong trái tim...",
+    "placeholder": "Biển cả thân yêu,\n\nTôi muốn thổ lộ với bạn...",
+    "replyPlaceholder": "Gửi chủ nhân của chiếc chai,\n\nTôi muốn nhắn gửi đôi lời...",
+    "backButton": "Quay lại",
+    "doneButton": "Xong",
+    "previewButton": "Xem trước",
+    "shortMessage": {
+      "title": "Đôi khi chỉ vài lời cũng đủ lay động...",
+      "sendButton": "Vẫn gửi",
+      "rewriteButton": "Viết lại"
+    },
+    "seal": {
+      "normal": {
+        "label": "Nút gỗ",
+        "description": "Nút chai bình thường. Không thể ngăn cản ai đó mở nó ra."
+      },
+      "steel": {
+        "label": "Nắp thép",
+        "description": "Nắp thật cứng. Một khi đã đóng lại, chai được niêm phong mãi mãi."
+      }
+    }
+  },
+  "preview": {
+    "title": "Đọc kĩ Lá Thư",
+    "subtitle": "Hãy kiểm tra lại lá thư trước khi gửi nhé...",
+    "backButton": "Quay lại",
+    "sendButton": "Gửi thư"
+  },
+  "release": {
+    "bottleAlt": "Chiếc chai thông điệp đang trôi trên sóng biển",
+    "message": "Chiếc chai đã rời xa bạn và thuộc về biển cả.",
+    "submessage": "Từ nay, bạn không còn phải mang nó theo nữa.",
+    "replySubmessage": "Mong là đại dương sẽ biết nên đưa nó về đâu."
+  },
+  "beachWalk": {
+    "intro": "Tôi quyết định dạo bước dọc theo bờ cát...",
+    "introContinue": "Tôi tiếp tục dạo bước dọc theo bờ cát...",
+    "searching": "Đang tìm kiếm những chiếc chai dọc bãi biển...",
+    "found": "Tôi tình cờ tìm thấy một chiếc chai trôi dạt vào bờ. Tôi tự hỏi nó chứa đựng những bí mật gì...",
+    "foundSteelSeal": "Tôi tình cờ tìm thấy một chiếc chai trôi dạt vào bờ. Nắp chai đã được niêm phong kín...",
+    "foundShell": "Tôi tìm thấy {{count}} vỏ sò tuyệt đẹp lấp lánh trên cát!",
+    "notFound": "Bãi biển lặng yên, chỉ còn những con sóng miệt mài vỗ về bờ cát trắng.",
+    "openButton": "Mở chai",
+    "lookInside": "Nhìn vào trong",
+    "closeButton": "Bỏ qua",
+    "okay": "Tôi hiểu",
+    "bottleAlt": "Một chiếc chai có thông điệp được tìm thấy trên cát",
+    "shellAlt": "Vỏ sò Ngũ Sắc được tìm thấy trên cát",
+    "beachAlt": "Khung cảnh bãi biển yên bình trong chuyến dạo của bạn",
+    "turnBack": "Trở về",
+    "keepWalking": "Đi tiếp"
+  },
+  "inventory": {
+    "title": "Ba-lô của Tôi",
+    "openInventory": "Mở Ba-lô",
+    "rainbowShell": "Vỏ sò Ngũ Sắc",
+    "empty": "Hoàn toàn trống rỗng"
+  },
+  "letter": {
+    "title": "Thông Điệp Từ Biển Cả",
+    "subtitle": "Ai đó đã chia sẻ suy tư của họ với đại dương...",
+    "actionMenu": "Hành động",
+    "returnButton": "Trả chai về biển",
+    "hasReplies": "Chai này giữ nhiều lá thư khác.",
+    "composeReply": "Viết hồi âm",
+    "composeReplyDraft": "Viết hồi âm (Bản nháp)",
+    "replyWarning": "Mỗi chiếc chai chỉ có thể chứa một vài thư hồi âm. Hãy gửi gắm những điều ý nghĩa.",
+    "replySent": "Những chân thành của bạn đã được biển ghi nhận.",
+    "previousReply": "Trước",
+    "nextReply": "Tiếp",
+    "replyCount": "Hồi âm số {{current}} trên {{total}}",
+    "returnWithDraft": {
+      "title": "Hồi âm dang dở",
+      "message": "Bạn có muốn gửi thư hồi âm trước khi trả chai về biển?",
+      "send": "Gửi",
+      "discard": "Bỏ qua"
+    }
+  },
+  "lighthouse": {
+    "title": "Ngọn Hải Đăng",
+    "intro": "Xin chào, tôi là Trí, người canh gác bờ biển. Tôi đang đi tuần ngoài xa. Nếu bạn cần tôi giúp gì, hãy đưa vào hộp thư nhé.",
+    "placeholder": "Gửi Trí, \n\nTôi cần bạn giúp...",
+    "composeButton": "Viết thư",
+    "sendButton": "Gửi thư",
+    "sending": "Đang gửi...",
+    "returnButton": "Trở về",
+    "success": "Tôi đã để vào hộp thư rồi, mong là anh ta sẽ về sớm.",
+    "error": "Hừm… Sóng đánh rơi mất rồi!"
+  },
+  "toast": {
+    "newBottle": "Một chiếc chai vừa được gửi đến đại dương.",
+    "bottlePicked": "Có người vừa tìm thấy một chiếc chai.",
+    "mailboxNew": "Một lá thư vừa được gửi đến bạn.",
+    "update": {
+      "available": "Đã có phiên bản mới."
+    }
+  },
+  "notifications": {
+    "title": "Cài Đặt Thông Báo",
+    "description": "Chọn những thông báo bạn muốn nhận được.",
+    "toggle": "Bật/tắt",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "desc": {
+      "newBottle": "Có người gửi chai mới ra đại dương.",
+      "bottlePicked": "Có người tìm thấy chai trên bờ biển.",
+      "mailboxNew": "Có thư mới trong hộp thư của bạn."
+    }
+  },
+  "mailbox": {
+    "loading": "Đang tải thư...",
+    "error": "Không tải được thư",
+    "empty": "Hộp thư trống.",
+    "emptySubtext": "Khi ai đó trả lời thư của bạn, nó sẽ xuất hiện ở đây.",
+    "sendFeedback": "Gửi phản hồi"
+  },
+  "chat": {
+    "title": "Nhóm trò chuyện",
+    "hide": "Ẩn Chat",
+    "show": "Hiện Chat",
+    "connected": "Đã kết nối",
+    "reconnecting": "Đang kết nối lại",
+    "disconnected": "Mất kết nối",
+    "membersOnline": "{{count}} online",
+    "reconnectingAttempt": "Đang kết nối lại... ({{attempt}}/5)",
+    "welcomeMessage": "Có vẻ chưa có ai! Hãy bắt đầu cuộc trò chuyện.",
+    "placeholder": "Gõ tin nhắn...",
+    "send": "Gửi",
+    "sending": "Đang gửi...",
+    "backToHome": "← Bãi Biển"
+  },
+  "common": {
+    "back": "Quay lại",
+    "tryAgain": "Thử lại",
+    "loading": "Đang tải..."
+  }
+}

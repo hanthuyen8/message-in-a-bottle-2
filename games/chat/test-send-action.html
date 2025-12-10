@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Send Action Command</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        button { margin: 5px; padding: 10px; }
+        .log { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Test Send Action Command</h1>
+
+    <div>
+        <button onclick="joinChat()">Join Chat</button>
+        <button onclick="sendHornAction()" disabled id="hornBtn">Send Horn Action</button>
+        <button onclick="sendApplauseAction()" disabled id="applauseBtn">Send Applause Action</button>
+        <button onclick="disconnect()">Disconnect</button>
+    </div>
+
+    <div id="logs"></div>
+
+    <script>
+        let ws = null;
+        let sessionId = null;
+        let requestId = 1;
+
+        function log(message) {
+            const logs = document.getElementById('logs');
+            const div = document.createElement('div');
+            div.className = 'log';
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logs.appendChild(div);
+            console.log(message);
+        }
+
+        function connect() {
+            ws = new WebSocket('ws://localhost:8889');
+
+            ws.onopen = function() {
+                log('Connected to WebSocket');
+                // Auto-join chat after connection
+                setTimeout(() => {
+                    const request = {
+                        sId: "",
+                        rId: requestId++,
+                        cmd: "join-chat",
+                        data: {}
+                    };
+                    log(`Sending: ${JSON.stringify(request)}`);
+                    ws.send(JSON.stringify(request));
+                }, 100);
+            };
+
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                log(`Received: ${JSON.stringify(data, null, 2)}`);
+
+                if (data.success && data.data && data.data.sId) {
+                    sessionId = data.data.sId;
+                    log(`Session ID: ${sessionId}`);
+                    document.getElementById('hornBtn').disabled = false;
+                    document.getElementById('applauseBtn').disabled = false;
+                }
+            };
+
+            ws.onclose = function() {
+                log('WebSocket connection closed');
+                sessionId = null;
+                document.getElementById('hornBtn').disabled = true;
+                document.getElementById('applauseBtn').disabled = true;
+            };
+
+            ws.onerror = function(error) {
+                log(`WebSocket error: ${error}`);
+            };
+        }
+
+        function joinChat() {
+            if (!ws || ws.readyState === WebSocket.CLOSED) {
+                connect();
+            } else if (ws.readyState === WebSocket.CONNECTING) {
+                log('Still connecting... please wait');
+            } else if (ws.readyState === WebSocket.OPEN) {
+                const request = {
+                    sId: "",
+                    rId: requestId++,
+                    cmd: "join-chat",
+                    data: {}
+                };
+
+                log(`Sending: ${JSON.stringify(request)}`);
+                ws.send(JSON.stringify(request));
+            }
+        }
+
+        function sendHornAction() {
+            if (!ws || !sessionId) {
+                log('Not connected or no session ID');
+                return;
+            }
+
+            const request = {
+                sId: sessionId,
+                rId: requestId++,
+                cmd: "send-action",
+                data: {
+                    group: "crab",
+                    action: "horn"
+                }
+            };
+
+            log(`Sending: ${JSON.stringify(request)}`);
+            ws.send(JSON.stringify(request));
+        }
+
+        function sendApplauseAction() {
+            if (!ws || !sessionId) {
+                log('Not connected or no session ID');
+                return;
+            }
+
+            const request = {
+                sId: sessionId,
+                rId: requestId++,
+                cmd: "send-action",
+                data: {
+                    group: "crab",
+                    action: "applause"
+                }
+            };
+
+            log(`Sending: ${JSON.stringify(request)}`);
+            ws.send(JSON.stringify(request));
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        }
+    </script>
+</body>
+</html>

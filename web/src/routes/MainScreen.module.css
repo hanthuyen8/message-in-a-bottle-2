@@ -1,0 +1,445 @@
+.container {
+    width: 100%;
+    height: 100dvh;
+    height: 100vh; /* Fallback for older browsers */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-image 0.5s ease;
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0)); /* Space for footer + safe area */
+}
+
+/* Responsive background handling */
+@media (min-width: 641px) {
+    .container {
+        background-size: cover;
+        background-position: center center;
+    }
+}
+
+@media (min-width: 1201px) {
+    .container {
+        background-size: cover;
+        background-position: center center;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2xl);
+    text-align: center;
+    z-index: 1;
+    padding: var(--space-xl);
+    max-width: 600px;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-top: var(--space-2xl);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-variation-settings: "opsz" 56, "wdth" 100;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Morning theme: White glow for dark text */
+[data-theme="morning"] .title {
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9),
+    0 2px 8px rgba(255, 255, 255, 0.8),
+    0 4px 16px rgba(255, 255, 255, 0.6);
+}
+
+/* Night theme: Dark shadow for light text */
+[data-theme="night"] .title {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    font-variation-settings: "opsz" 36, "wdth" 100;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Morning theme: Brighter subtitle with white glow */
+[data-theme="morning"] .subtitle {
+    color: var(--primary);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 1),
+    0 2px 6px rgba(255, 255, 255, 0.9),
+    0 3px 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Night theme: Bright subtitle with dark shadow */
+[data-theme="night"] .subtitle {
+    color: var(--text);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+@media (min-width: 480px) {
+    .actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--space-xl);
+    }
+}
+
+.rightButtons {
+    position: absolute;
+    top: var(--space-xl);
+    right: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.settingsDropdown {
+    /* No positioning needed - parent handles it */
+}
+
+.chatToggle {
+    /* No positioning needed - parent handles it */
+}
+
+.chatToggleButton {
+    padding: var(--space-sm);
+    min-width: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.chatToggleButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="night"] .chatToggleButton {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="night"] .chatToggleButton:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.topButtons {
+    position: absolute;
+    top: var(--space-xl);
+    left: var(--space-xl);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.mapButtonElement {
+    padding: var(--space-sm);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.mapButtonElement:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="night"] .mapButtonElement {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="night"] .mapButtonElement:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.mapIcon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .container {
+        padding-bottom: calc(2.2rem + env(safe-area-inset-bottom, 0)); /* Smaller footer space on mobile + safe area */
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .content {
+        padding: var(--space-xl);
+        gap: var(--space-2xl);
+    }
+
+    .rightButtons {
+        top: var(--space-lg);
+        right: var(--space-lg);
+    }
+
+    .topButtons {
+        top: var(--space-lg);
+        left: var(--space-lg);
+    }
+
+    .mapIcon {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+.helpContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.helpContent p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-variation-settings: "opsz" 36, "wdth" 100;
+}
+
+.helpActions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.whatsNewContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.whatsNewTitle {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    font-variation-settings: "opsz" 36, "wdth" 100;
+}
+
+.whatsNewSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.whatsNewSection p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-variation-settings: "opsz" 36, "wdth" 100;
+}
+
+.fateText {
+    color: var(--accent) !important;
+    font-style: italic;
+    font-size: 0.95rem !important;
+    margin-top: var(--space-sm) !important;
+}
+
+.upcomingTitle {
+    color: var(--accent);
+}
+
+.featureList {
+    margin: 0;
+    padding-left: var(--space-lg);
+    color: var(--text);
+}
+
+.featureList li {
+    margin-bottom: var(--space-xs);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-variation-settings: "opsz" 36, "wdth" 100;
+}
+
+.whatsNewActions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+/* Crab Racing Notification Styles */
+.crabNotification {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: white;
+    text-align: center;
+    padding: var(--space-md);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0));
+}
+
+[data-theme="night"] .crabNotification {
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.crabNotificationContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    max-width: 800px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    padding-right: 48px;
+}
+
+.crabNotificationText {
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-variation-settings: "opsz" 36, "wdth" 100;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-width: 250px;
+}
+
+.crabNotificationButton {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--primary) !important;
+    border: none !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    padding: var(--space-sm) var(--space-lg) !important;
+    border-radius: var(--radius) !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    transition: all 0.3s ease !important;
+    white-space: nowrap;
+}
+
+.crabNotificationButton:hover {
+    background: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+.crabNotificationClose {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    font-size: 1.2rem !important;
+    font-weight: bold !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+    flex-shrink: 0;
+    position: absolute;
+    top: 50%;
+    right: var(--space-md);
+    transform: translateY(-50%);
+}
+
+.crabNotificationClose:hover {
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+/* Responsive adjustments for notification */
+@media (max-width: 640px) {
+    .crabNotification {
+        padding: var(--space-md);
+        padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0));
+    }
+
+    .crabNotificationContent {
+        gap: var(--space-sm);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 40px;
+    }
+
+    .crabNotificationText {
+        font-size: 0.95rem;
+        text-align: left;
+        min-width: auto;
+        flex: 1;
+        line-height: 1.3;
+    }
+
+    .crabNotificationButton {
+        font-size: 0.9rem !important;
+        padding: var(--space-xs) var(--space-md) !important;
+        min-width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .crabNotificationClose {
+        position: absolute;
+        top: 50%;
+        right: var(--space-sm);
+        transform: translateY(-50%);
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 1rem !important;
+    }
+
+    .crabNotificationClose:hover {
+        transform: translateY(-50%) scale(1.1) !important;
+    }
+}

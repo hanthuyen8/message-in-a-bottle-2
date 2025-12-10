@@ -1,0 +1,159 @@
+.container {
+  position: relative;
+  height: 100dvh;
+  height: 100vh; /* Fallback for older browsers */
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.narrativeContainer {
+  padding: 2rem;
+  text-align: center;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.typingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.typingText {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+  font-style: italic;
+  max-width: 400px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--surface);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.waitingText {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 0;
+  font-style: italic;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.bottleImageContainer {
+  margin-bottom: 1rem;
+}
+
+.bottleImage {
+  max-width: 200px;
+  max-height: 200px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.15));
+  border-radius: 8px;
+}
+
+.shellImageContainer {
+  margin-bottom: 1rem;
+}
+
+.shellImage {
+  max-width: 250px;
+  max-height: 250px;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.15));
+  border-radius: 8px;
+}
+
+.foundText,
+.foundShellText,
+.notFoundText {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+  max-width: 400px;
+  font-style: italic;
+}
+
+.errorText {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .narrativeContainer {
+    padding: 1.5rem 1rem;
+    min-height: 250px;
+  }
+
+  .typingContainer {
+    gap: 1rem;
+  }
+
+  .typingText,
+  .foundText,
+  .notFoundText {
+    font-size: 1rem;
+  }
+
+  .typingText {
+    max-width: 300px;
+  }
+
+  .bottleImage {
+    max-width: 150px;
+    max-height: 150px;
+  }
+
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

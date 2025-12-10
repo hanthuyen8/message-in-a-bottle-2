@@ -1,0 +1,36 @@
+{
+  "title": "Privacy Policy",
+  "lastUpdated": "Last Updated: August 2025",
+  "owner": "Owner: Xeko Blue Cat (https://xeko.app)",
+  "intro": "We respect your privacy. This website is designed as a safe space for you to write and release your thoughts.",
+  "sections": {
+    "noDataCollection": {
+      "title": "1. No Personal Data Collection",
+      "points": [
+        "We do not collect personally identifiable information from users.",
+        "No account creation is required to use this website."
+      ]
+    },
+    "dataSecurity": {
+      "title": "2. Data Security",
+      "points": [
+        "All user data is protected with industry-standard security practices.",
+        "We do not sell, trade, or disclose personal information to third parties."
+      ]
+    },
+    "sharedContent": {
+      "title": "3. Shared Content",
+      "points": [
+        "Messages you write (\"letters\") may be shared with other users.",
+        "Shared letters are **anonymous** by default.",
+        "If you choose to include personal information within your letter text, that information will be visible to anyone who reads it."
+      ]
+    },
+    "anonymity": {
+      "title": "4. Anonymity",
+      "points": [
+        "You remain anonymous while using this website, unless you explicitly disclose your identity in your own message."
+      ]
+    }
+  }
+}

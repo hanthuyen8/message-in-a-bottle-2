@@ -1,0 +1,28 @@
+{
+  "title": "Điều Khoản Sử Dụng",
+  "lastUpdated": "Cập nhật lần cuối: Tháng 8 năm 2025",
+  "owner": "Chủ sở hữu: Xeko Blue Cat (https://xeko.app)",
+  "intro": "Khi truy cập và sử dụng trang web này, bạn đã đồng ý với các điều khoản dưới đây:",
+  "sections": {
+    "userContent": {
+      "title": "1. Nội Dung Người Dùng",
+      "points": [
+        "Khi bạn gửi một lá thư, đồng nghĩa với việc bạn cho phép chúng tôi chia sẻ lá thư đó với những người dùng khác.",
+        "Chúng tôi sẽ không bao giờ đính kèm hoặc tiết lộ danh tính của bạn trừ khi bạn tự nguyện bao gồm chi tiết cá nhân trong lá thư."
+      ]
+    },
+    "responsibility": {
+      "title": "2. Trách Nhiệm",
+      "points": [
+        "Bạn chịu trách nhiệm về nội dung trong những lá thư mình viết. Vui lòng tránh đăng tải nội dung xúc phạm, bất hợp pháp hoặc gây hại.",
+        "Chúng tôi có quyền xóa bỏ mọi nội dung vi phạm các nguyên tắc này."
+      ]
+    },
+    "availability": {
+      "title": "3. Không Đảm Bảo Tính Khả Dụng",
+      "points": [
+        "Đây là một dịch vụ thử nghiệm và được cung cấp 'nguyên trạng'. Chúng tôi có thể cập nhật, tạm dừng hoặc ngừng dịch vụ bất kỳ lúc nào."
+      ]
+    }
+  }
+}

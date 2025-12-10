@@ -1,0 +1,92 @@
+/* Footer styling - compact single line */
+.footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 1rem;
+  z-index: 1;
+  font-size: 0.7rem;
+}
+
+[data-theme="night"] .footer {
+  background: rgba(0, 0, 0, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.item {
+  color: var(--text-secondary);
+  font-size: inherit;
+}
+
+.link {
+  color: var(--primary);
+  font-family: var(--font-family);
+  font-size: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-family: var(--font-family);
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.linkButton:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.separator {
+  color: var(--text-secondary);
+  opacity: 0.4;
+  font-size: inherit;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .footer {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.65rem;
+  }
+
+  .content {
+    gap: 0.4rem;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .footer {
+    font-size: 0.6rem;
+  }
+  
+  .content {
+    gap: 0.3rem;
+  }
+}

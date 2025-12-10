@@ -1,0 +1,28 @@
+{
+  "title": "Beach Map",
+  "subtitle": "",
+  "backButton": "Back",
+  "locations": {
+    "souvenirShop": {
+      "name": "The Souvenir Shop",
+      "description": ""
+    },
+    "trashBin": {
+      "name": "The Trash Bin",
+      "description": "Protect the ocean"
+    },
+    "bulletinBoard": {
+      "name": "The Bulletin Board",
+      "description": "Crab race in progress! Click to join the excitement."
+    },
+    "lighthouse": {
+      "name": "The Lighthouse",
+      "description": ""
+    }
+  },
+  "modal": {
+    "goToButton": "Visit",
+    "temporarilyClosed": "Not open yet",
+    "closeButton": "Close"
+  }
+}

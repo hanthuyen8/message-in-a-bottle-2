@@ -1,0 +1,36 @@
+{
+  "title": "Chính Sách Bảo Mật",
+  "lastUpdated": "Cập nhật lần cuối: Tháng 8 năm 2025",
+  "owner": "Chủ sở hữu: Xeko Blue Cat (https://xeko.app)",
+  "intro": "Chúng tôi tôn trọng quyền riêng tư của bạn. Trang web này được tạo ra như một không gian an toàn để bạn có thể viết và gửi gắm những suy nghĩ của mình.",
+  "sections": {
+    "noDataCollection": {
+      "title": "1. Không Thu Thập Dữ Liệu Cá Nhân",
+      "points": [
+        "Chúng tôi không thu thập thông tin cá nhân có thể nhận dạng từ người dùng.",
+        "Không cần tạo tài khoản để sử dụng trang web này."
+      ]
+    },
+    "dataSecurity": {
+      "title": "2. Bảo Mật Dữ Liệu",
+      "points": [
+        "Mọi dữ liệu bạn gửi đều được bảo vệ bằng các biện pháp bảo mật theo tiêu chuẩn ngành.",
+        "Chúng tôi không bán, trao đổi hoặc tiết lộ thông tin cá nhân cho bên thứ ba."
+      ]
+    },
+    "sharedContent": {
+      "title": "3. Nội Dung Chia Sẻ",
+      "points": [
+        "Những thông điệp bạn viết (\"thư\") có thể được chia sẻ với người dùng khác.",
+        "Những lá thư được chia sẻ mặc định là **ẩn danh**.",
+        "Nếu bạn tự nguyện chia sẻ thông tin cá nhân trong thư, thông tin đó sẽ hiển thị với bất kỳ ai đọc được lá thư."
+      ]
+    },
+    "anonymity": {
+      "title": "4. Tính Ẩn Danh",
+      "points": [
+        "Bạn vẫn ẩn danh khi sử dụng trang web này, trừ khi bạn tự tiết lộ danh tính trong thông điệp của mình."
+      ]
+    }
+  }
+}
